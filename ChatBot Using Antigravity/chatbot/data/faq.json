@@ -1,0 +1,82 @@
+[
+  {
+    "id": "faq_lafora_overview",
+    "question": "What is Lafora disease?",
+    "category": "Condition Basics",
+    "answer": "Lafora disease is a rare, inherited progressive neurological condition that typically begins in late childhood or adolescence. It is caused by autosomal recessive changes in the EPM2A or EPM2B (NHLRC1) genes, leading to abnormal glycogen buildup (Lafora bodies) in cells, including neurons. This guide provides general education only and does not diagnose or rule out Lafora disease."
+  },
+  {
+    "id": "faq_lafora_symptoms",
+    "question": "What symptoms are associated with Lafora disease in pediatric epilepsy or developmental changes?",
+    "category": "Symptoms",
+    "answer": "Commonly described early symptoms include sudden myoclonic jerks (brief involuntary muscle twitches), generalized or visual seizures that may initially resemble more common childhood epilepsies, progressive learning or memory difficulties, unsteady walking or balance (ataxia), and changes in speech or coordination. Only a qualified clinician such as a pediatric neurologist can evaluate what symptoms mean for an individual."
+  },
+  {
+    "id": "faq_program_overview",
+    "question": "Does the Chelsea's Hope and Probably Genetic testing program cost anything, and how does it work?",
+    "category": "Program & Cost",
+    "keywords": ["cost", "free", "no-cost", "price", "fee", "chelsea's hope", "probably genetic", "sponsored", "program"],
+    "answer": "Chelsea's Hope references a sponsored, patient- or caregiver-initiated genetic testing and genetic counseling initiative in partnership with Probably Genetic. On the reference page, the program is described as providing genetic testing and genetic counseling at no cost for eligible participants after completing a brief online screening questionnaire."
+  },
+  {
+    "id": "faq_us_availability",
+    "question": "Where is the genetic testing program available? Is it US only?",
+    "category": "Availability",
+    "keywords": ["united states", "us only", "country", "international", "outside us", "where", "available", "reside"],
+    "answer": "Based on the Chelsea's Hope symptom checker reference page, testing through that program is stated as available to individuals residing in the United States. Availability and enrollment status may also vary during program updates or maintenance, so please contact Chelsea's Hope directly (info@chelseashope.org or 859-913-0575) to confirm current eligibility outside or inside the US."
+  },
+  {
+    "id": "faq_eligibility_decisions",
+    "question": "Does this website confirm my official eligibility or diagnose Lafora disease?",
+    "category": "Policy & Scope",
+    "answer": "No. This guidance tool does NOT diagnose or rule out Lafora disease, and it does not issue formal clinical eligibility determinations. Exact clinical inclusion and exclusion thresholds are not published on the public reference page; official program staff make or confirm final eligibility decisions, and only a qualified healthcare professional can give clinical advice."
+  },
+  {
+    "id": "faq_sample_kit_pickup",
+    "question": "How does the at-home sample collection kit and return pickup work?",
+    "category": "Kit & Process",
+    "answer": "According to the referenced Chelsea's Hope process, once an applicant completes the questionnaire and is approved by program staff, an at-home saliva sample collection kit is shipped to their address along with arrangements for return pickup so the sample can go back to the laboratory."
+  },
+  {
+    "id": "faq_result_turnaround",
+    "question": "How long do genetic test results take after submitting the sample?",
+    "category": "Kit & Turnaround",
+    "answer": "On the referenced program page, once the laboratory receives the returned sample kit, test results are expected in approximately 6 to 8 weeks. Exact timelines are managed by the official testing lab and program staff."
+  },
+  {
+    "id": "faq_genetic_counseling",
+    "question": "Is genetic counseling included with the program and how does it take place?",
+    "category": "Counseling",
+    "answer": "Yes. The referenced program includes genetic counseling for participants, available virtually (online/video) or by phone to walk through genetic test results, inheritance questions, and next-step family resources."
+  },
+  {
+    "id": "faq_genes_tested",
+    "question": "Which genes cause Lafora disease and why is genetic testing discussed?",
+    "category": "Genetics",
+    "answer": "Lafora disease is most commonly associated with biallelic pathogenic variants in EPM2A (encoding laforin) or EPM2B / NHLRC1 (encoding malin). Because early seizures and developmental symptoms can overlap with other pediatric epilepsies, healthcare professionals often use targeted epilepsy/genetic panels or exome testing alongside clinical history to clarify a cause."
+  },
+  {
+    "id": "faq_prepare_for_doctor",
+    "question": "How should a caregiver prepare to discuss these symptoms with a clinician?",
+    "category": "Care & Next Steps",
+    "answer": "Helpful notes for a pediatric neurologist or genetic counselor include when seizures or myoclonic jerks started, whether flashing lights or morning tiredness trigger jerks, any changes in school performance or coordination, current medications, and whether prior epilepsy or genetic tests were done."
+  },
+  {
+    "id": "faq_privacy_data",
+    "question": "What personal information does this assistant collect or save?",
+    "category": "Privacy",
+    "answer": "This guidance assistant is designed without user accounts or login barriers and does not ask for names, dates of birth, phone numbers, or medical record IDs. Questionnaire responses remain temporary in session memory (short 15-minute TTL) so you can skip, edit, review, or clear them on exit; raw health disclosures are redacted from analytics and feedback logs by default."
+  },
+  {
+    "id": "faq_contact_chelseas_hope",
+    "question": "How can I contact Chelsea's Hope or check the official symptom checker page?",
+    "category": "Contact",
+    "answer": "You can visit the official Chelsea's Hope symptom checker page at https://chelseashope.org/lafora-disease-symptom-checker/, email info@chelseashope.org, or call 859-913-0575 to ask about program status, international support, or family resources."
+  },
+  {
+    "id": "faq_urgent_symptoms",
+    "question": "What should we do if seizures become continuous or symptoms worsen suddenly?",
+    "category": "Urgent Care",
+    "answer": "If someone is experiencing continuous or rapidly worsening seizures, breathing trouble, chest pain, heavy bleeding, or unresponsiveness, seek immediate emergency medical care or call local emergency services (911 in the United States). Never wait on an online guide during an urgent medical event."
+  }
+]

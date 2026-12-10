@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#060b14" />
+  <title>MediBot — Intelligent Hospital Appointment Assistant</title>
+  <meta
+    name="description"
+    content="MediBot clinical assistant — schedule appointments with doctor calendar selection, payment confirmation, English audio replies and transparent classical NLP."
+  />
+  <link rel="canonical" href="/" />
+  <meta property="og:title" content="MediBot — Intelligent Hospital Appointment Assistant" />
+  <meta
+    property="og:description"
+    content="Chat with MediBot to choose specialists, book live calendar slots and receive spoken English assistance."
+  />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="MediBot — Cloud Hospital Assistant" />
+  <link
+    rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='3' fill='%23ffffff'/%3E%3Cpath d='M7 24V8h4.2l4.8 8.2L20.8 8H25v16h-3.6V14.4l-4.2 7h-2.4l-4.2-7V24z' fill='%23091423'/%3E%3C/svg%3E"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    /* Critical shell paint styles matching Haplo navy void */
+    html, body { margin: 0; background: #060b14; color: #ffffff; height: 100%; }
+  </style>
+  <script>
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      document.documentElement.classList.add("reduced");
+    }
+  </script>
+  <link rel="stylesheet" href="/static/styles/tokens.css" />
+  <link rel="stylesheet" href="/static/styles/base.css" />
+  <link rel="stylesheet" href="/static/styles/hero-stage.css" />
+  <link rel="stylesheet" href="/static/styles/chat.css" />
+</head>
+<body>
+  <a class="skip-link" href="#chat-input">Skip to chat composer</a>
+
+  <!-- Custom pointer cursor (desktop fine pointer only) -->
+  <div class="cur" id="cur" aria-hidden="true"></div>
+  <div class="cur-ring" id="curRing" aria-hidden="true"><span id="curLabel"></span></div>
+
+  <!-- Ambient 3D WebGL Double-Helix Stage (paused when hidden or embed mode) -->
+  <div class="stage stage--ambient" id="ambient-stage" aria-hidden="true">
+    <div class="stage__bg"></div>
+    <canvas id="gl"></canvas>
+    <div class="stage__vignette"></div>
+  </div>
+
+  <div class="app-shell">
+    <!-- Left Conversation Sidebar -->
+    <aside id="sidebar" class="sidebar" aria-label="Conversation history and account">
+      <div class="sidebar-top">
+        <div class="brand-row">
+          <div class="brand-logo" aria-hidden="true">L</div>
+          <div>
+            <div class="brand-title">Lafora Guide</div>
+            <div class="brand-sub">Chelsea's Hope · Ref Info</div>
+          </div>
+        </div>
+        <button id="new-chat-btn" class="new-chat-btn" type="button" data-cur="new">+ New session</button>
+      </div>
+
+      <nav class="sidebar-history" aria-label="Recent guidance topics">
+        <div class="history-label">Session Topics</div>
+        <div id="session-list"></div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="auth-box">
+          <div class="auth-status" id="auth-status-text">
+            <span class="dot-online" aria-hidden="true"></span> Open Access · No Login
+          </div>
+          <div class="auth-hint" id="auth-hint-text">
+            No personal details or sign-in required. Answers stay temporary in this session.
+          </div>
+          <div class="auth-actions" id="auth-actions">
+            <button id="demo-login-btn" class="btn-xs btn-primary-xs" type="button">Program Contact</button>
+            <button id="open-login-btn" class="btn-xs btn-ghost-xs" type="button">Privacy &amp; Policy</button>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Chat Area -->
+    <main class="main-area" id="main-content">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button
+            id="mobile-menu-btn"
+            class="mobile-menu-btn"
+            type="button"
+            aria-label="Toggle conversations sidebar"
+            aria-expanded="false"
+            aria-controls="sidebar"
+          >
+            ☰
+          </button>
+          <span class="topbar-title">MediBot</span>
+          <span id="mode-badge" class="badge-pill" aria-live="polite">Guidance Mode (No Login)</span>
+          <button id="topbar-signin-btn" class="fb-btn" type="button">Contact Chelsea's Hope</button>
+        </div>
+
+        <div class="topbar-actions">
+          <button id="open-calendar-btn" class="icon-btn" type="button" data-cur="pick">📋 5-Step Check</button>
+          <a href="/hospital-site" class="icon-btn hospital-link-btn" data-cur="3d">3D Overview</a>
+          <button
+            id="voice-toggle-btn"
+            class="icon-btn voice-active"
+            type="button"
+            title="Toggle English audio replies"
+            aria-pressed="true"
+          >
+            🔊 Audio On
+          </button>
+          <button id="theme-toggle-btn" class="icon-btn" type="button">Light Mode</button>
+        </div>
+      </header>
+
+      <section id="chat-scroll" class="chat-scroll" aria-label="Conversation transcript" aria-live="polite">
+        <div id="chat-container" class="chat-container">
+          <div id="welcome-card" class="welcome-card">
+            <div class="welcome-eyebrow">Chelsea's Hope Reference · Lafora Disease &amp; Genetic Testing Guidance</div>
+            <h1 class="h h--1">
+              <span class="ln"><span>Find the right lab test</span></span>
+              <span class="ln"><span>and sample slot inside</span></span>
+              <span class="ln"><span>one guided chat.</span></span>
+            </h1>
+            <p class="sub">
+              Patient- and caregiver-initiated symptom information and configurable guidance backed by classical NLP
+              (spaCy, rapidfuzz, Sentence-Embedding + SVM, and BM25 + Cosine RRF). General education only—not a medical diagnosis:
+            </p>
+            <div class="sample-grid">
+              <button class="sample-btn sample-btn--primary" type="button" id="welcome-calendar-btn">
+                📋 Start 5-Step Symptom &amp; Eligibility Questionnaire
+              </button>
+              <button class="sample-btn" type="button" data-prompt="what symptoms are associated with Lafora disease?">
+                "what symptoms are associated with Lafora disease?"
+              </button>
+              <button class="sample-btn" type="button" data-prompt="is the no-cost genetic testing program only in the United States?">
+                "is the no-cost genetic testing program only in the United States?"
+              </button>
+              <button class="sample-btn" type="button" data-prompt="how does the at-home saliva kit, return pickup, and 6 to 8 week result timeline work?">
+                "how does the at-home saliva kit, return pickup, and 6 to 8 week result timeline work?"
+              </button>
+              <button class="sample-btn" type="button" data-prompt="is genetic counseling included virtually or by phone?">
+                "is genetic counseling included virtually or by phone?"
+              </button>
+              <button class="sample-btn" type="button" data-prompt="my child is having a continuous seizure that wont stop">
+                "my child is having a continuous seizure that wont stop" (Urgent care safety test)
+              </button>
+              <button class="sample-btn" type="button" data-prompt="what is the price of bitcoin today?">
+                "what is the price of bitcoin today?" (Fallback test)
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="composer-footer">
+        <div class="composer-inner">
+          <form id="chat-form" class="input-box">
+            <label class="sr-only" for="chat-input">Ask MediBot a question</label>
+            <textarea
+              id="chat-input"
+              rows="1"
+              placeholder="Ask about Lafora symptoms, EPM2A/EPM2B, US kit process, counseling, or questionnaire steps..."
+              autocomplete="off"
+            ></textarea>
+            <button id="mic-btn" class="mic-btn" type="button" title="Speak in English" aria-label="Voice input in English" style="display:none;">🎤</button>
+            <button id="send-btn" type="submit" data-cur="send">Send</button>
+          </form>
+          <div class="disclaimer-footer">
+            Disclaimer: Educational information only—does not diagnose, rule out Lafora disease, or determine official eligibility. Final decisions are made by program staff &amp; qualified clinicians.
+            Urgent emergency or continuous seizures? Call <strong>911</strong> immediately.
+          </div>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Privacy & Program Notice Modal (zero personal data collection) -->
+  <div id="auth-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
+    <div class="modal-card">
+      <h3 id="modal-title">Privacy &amp; Official Program Policy</h3>
+      <div class="modal-error" id="modal-error" role="alert" aria-live="polite"></div>
+      <form id="auth-form" novalidate>
+        <div id="register-fields" style="display:none;"></div>
+        <p style="font-size:13px;line-height:1.55;margin:8px 0 12px;">
+          This patient/caregiver guidance tool requires <strong>no account</strong> and never requests names, dates of birth, phone numbers, or medical records.
+          Clinical eligibility decisions are made or confirmed solely by Chelsea's Hope / Probably Genetic staff, and medical advice must come from a qualified clinician.
+        </p>
+        <p style="font-size:12.5px;line-height:1.5;margin:0 0 12px;">
+          Official page: <a href="https://chelseashope.org/lafora-disease-symptom-checker/" target="_blank" rel="noopener">chelseashope.org/lafora-disease-symptom-checker</a><br/>
+          Email: <code>info@chelseashope.org</code> · Phone: <code>859-913-0575</code>
+        </p>
+        <div class="auth-actions" style="margin-top:12px;">
+          <button type="submit" class="btn-xs btn-primary-xs" id="auth-submit-btn">Start Guidance Check</button>
+          <button type="button" class="btn-xs btn-ghost-xs" id="toggle-auth-mode">Ask About Privacy</button>
+          <button type="button" class="btn-xs btn-ghost-xs" id="close-modal-btn">Close</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Configurable Questionnaire Modal -->
+  <div id="calendar-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="cal-modal-title" aria-hidden="true">
+    <div class="modal-card" style="max-width:500px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h3 id="cal-modal-title" style="margin:0;">5-Step Symptom &amp; Eligibility Guidance</h3>
+        <button type="button" id="close-calendar-modal-btn" class="fb-btn" aria-label="Close questionnaire modal">✕ Close</button>
+      </div>
+      <div id="modal-picker-host" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <script defer src="/static/assets/vendor/gsap.min.js"></script>
+  <script defer src="/static/assets/vendor/CustomEase.min.js"></script>
+  <script defer src="/static/assets/vendor/three.min.js"></script>
+  <script defer src="/static/scripts/copy.js"></script>
+  <script defer src="/static/scripts/helix-gl.js"></script>
+  <script defer src="/static/scripts/motion.js"></script>
+  <script defer src="/static/app.js"></script>
+</body>
+</html>

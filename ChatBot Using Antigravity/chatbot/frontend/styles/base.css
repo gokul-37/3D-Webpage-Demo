@@ -1,0 +1,262 @@
+/* ══════════════════════════════════════════════════════════════
+   BASE TYPOGRAPHY, RESET, LINE MASKS, CURSOR & ACCESSIBILITY
+   ══════════════════════════════════════════════════════════════ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: auto;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100dvh;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: var(--text-body);
+  line-height: 1.5;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+/* Accessible skip link */
+.skip-link {
+  position: fixed;
+  left: var(--s-4);
+  top: -120px;
+  z-index: 300;
+  padding: 10px 16px;
+  background: var(--ink);
+  color: var(--ink-dark);
+  border-radius: var(--r-xs);
+  font-size: var(--text-caption);
+  font-weight: 500;
+  transition: top var(--dur-fast) var(--ease);
+}
+
+.skip-link:focus-visible {
+  top: var(--s-4);
+  outline: 2px solid var(--cyan);
+  outline-offset: 2px;
+}
+
+/* Shared WAI-ARIA focus rings drawn strictly from palette */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.nojs {
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  background: var(--bg);
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  padding: var(--s-6);
+  text-align: center;
+}
+
+/* Typography hierarchy synced to Haplo 300/400/500 weights */
+.h {
+  font-weight: 400;
+  letter-spacing: -0.005em;
+  line-height: 1.22;
+  color: var(--ink);
+}
+
+.h--1 {
+  font-size: var(--text-h1);
+}
+
+.h--2 {
+  font-size: var(--text-h2);
+}
+
+.sub {
+  margin-top: 1.05em;
+  font-size: var(--text-sub);
+  font-weight: 300;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+.lnk {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 1.35em;
+  min-height: 44px;
+  padding: 6px 2px;
+  font-size: var(--text-sub);
+  font-weight: 400;
+  color: var(--ink);
+  transition: color var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
+}
+
+.lnk > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.lnk:hover {
+  color: var(--cyan);
+}
+
+.lnk:active {
+  transform: translateY(1px);
+}
+
+.chev {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-right: 1.5px solid currentColor;
+  border-top: 1.5px solid currentColor;
+  transform: rotate(45deg);
+  margin-right: 4px;
+  flex: 0 0 auto;
+  transition: transform var(--dur-fast) var(--ease);
+}
+
+.lnk:hover .chev {
+  transform: translateX(2px) rotate(45deg);
+}
+
+/* Line masks: only initially clip when JS active & not reduced motion so HTML copy never vanishes without JS */
+.ln {
+  display: block;
+  overflow: hidden;
+}
+
+.ln > span {
+  display: block;
+  will-change: transform, clip-path, opacity;
+}
+
+html.js-anim:not(.reduced) .ln > span {
+  clip-path: inset(0 0 100% 0);
+  transform: translateY(-0.35em);
+}
+
+.ln > span.is-blur {
+  filter: blur(6px);
+}
+
+/* Custom dot + ring cursor (desktop fine pointer only) */
+.cur,
+.cur-ring {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 250;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.cur {
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  border-radius: 50%;
+  background: var(--ink);
+}
+
+.cur-ring {
+  width: 36px;
+  height: 36px;
+  margin: -18px 0 0 -18px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  display: grid;
+  place-items: center;
+  transition:
+    width 0.35s var(--ease),
+    height 0.35s var(--ease),
+    margin 0.35s var(--ease),
+    background 0.35s var(--ease);
+}
+
+.cur-ring.is-hot {
+  width: 64px;
+  height: 64px;
+  margin: -32px 0 0 -32px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.cur-ring span {
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink);
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+
+.cur-ring.is-hot span {
+  opacity: 1;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .cur,
+  .cur-ring {
+    display: none !important;
+  }
+}
+
+html.reduced .cur,
+html.reduced .cur-ring {
+  display: none !important;
+}
+
+html.light .cur,
+html.light .cur-ring {
+  display: none !important;
+}

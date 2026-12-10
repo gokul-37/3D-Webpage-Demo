@@ -1,0 +1,154 @@
+{
+  "program_name": "Lafora Disease Symptom & Genetic-Testing Guidance",
+  "reference_program": "Chelsea's Hope & Probably Genetic (No-Cost Testing Program Reference)",
+  "clinical_criteria_supplied": false,
+  "official_confirmation_required_note": "Exact clinical inclusion/exclusion thresholds are not published on the reference summary page. Final program eligibility decisions are made or confirmed solely by official program staff.",
+  "verified_facts": {
+    "united_states_only": true,
+    "cost_statement": "Referenced program describes no-cost genetic testing and genetic counseling for eligible participants.",
+    "kit_process": "After completing an online questionnaire, eligible participants receive an at-home saliva sample collection kit shipped with return pickup.",
+    "result_turnaround": "Once the laboratory receives samples, test results are expected in approximately 6 to 8 weeks.",
+    "genetic_counseling": "Genetic counseling is included and available virtually or by phone to help explain results.",
+    "availability_note": "Program availability on the reference page is stated for residents of the United States; tool availability may change during maintenance."
+  },
+  "contact": {
+    "program_url": "https://chelseashope.org/lafora-disease-symptom-checker/",
+    "organization": "Chelsea's Hope Lafora Children Research Fund",
+    "email": "info@chelseashope.org",
+    "phone": "859-913-0575"
+  },
+  "urgent_care": {
+    "message": "If you or someone with you is experiencing severe, continuous, or rapidly worsening seizures, difficulty breathing, unresponsiveness, chest pain, or heavy bleeding, call local emergency services (911 in the US or your regional emergency number) or seek immediate urgent medical care. This informational assistant cannot triage or diagnose medical emergencies."
+  },
+  "questions": [
+    {
+      "id": "respondent_role",
+      "prompt": "Who are you completing this brief guidance questionnaire for?",
+      "field_label": "Perspective",
+      "options": ["Patient", "Parent / Caregiver", "Healthcare Support", "Skip"],
+      "allow_skip": true
+    },
+    {
+      "id": "us_resident",
+      "prompt": "Does the person currently reside in the United States? (The referenced testing program states US availability.)",
+      "field_label": "United States Location",
+      "options": ["Yes (United States)", "No (Outside US)", "Unsure", "Skip"],
+      "allow_skip": true
+    },
+    {
+      "id": "symptom_focus",
+      "prompt": "Which general symptom category are you exploring information about?",
+      "field_label": "General Symptom Area",
+      "options": [
+        "Pediatric seizures / myoclonic jerks",
+        "Developmental or cognitive changes",
+        "Balance, speech, or coordination changes",
+        "Unsure / General learning",
+        "Skip"
+      ],
+      "allow_skip": true
+    },
+    {
+      "id": "symptom_progression",
+      "prompt": "Have symptoms noticed so far been persistent, progressing over time, or difficult to manage?",
+      "field_label": "Symptom Course",
+      "options": ["Yes", "No", "Unsure", "Skip"],
+      "allow_skip": true
+    },
+    {
+      "id": "prior_genetic_testing",
+      "prompt": "Has targeted genetic testing (such as EPM2A/EPM2B or exome testing) already been completed?",
+      "field_label": "Prior Genetic Testing",
+      "options": ["No", "Yes", "Unsure", "Skip"],
+      "allow_skip": true
+    }
+  ],
+  "explicit_policy_rules": [],
+  "outcomes": {
+    "outside_us": "This program may not fit the information provided, as the referenced program states availability for residents of the United States. Please contact the program directly to confirm or speak with a healthcare professional about regional genetic-testing pathways.",
+    "discuss_clinician_unconfirmed": "The information you shared may warrant discussing genetic testing with a qualified clinician. Because official clinical enrollment criteria must be confirmed by program staff (and this assistant does not make formal eligibility decisions or diagnose/rule out Lafora disease), consider contacting Chelsea's Hope or consulting a pediatric neurologist or genetic counselor.",
+    "insufficient_info": "You skipped or left key items unsure, so there is not enough context to offer tailored program notes. You can still review educational FAQs, contact the program directly to confirm current availability, or consult a healthcare professional."
+  },
+  "topics": [
+    {
+      "id": 1,
+      "title": "Lafora Disease Overview",
+      "category": "Condition Basics",
+      "summary": "Rare inherited neurological disorder (EPM2A / EPM2B) often presenting during late childhood or adolescence.",
+      "details": "Educational background on how Lafora disease relates to progressive myoclonus epilepsy and glycogen buildup.",
+      "prompt": "What is Lafora disease and what causes it?"
+    },
+    {
+      "id": 2,
+      "title": "Seizures & Myoclonic Jerks",
+      "category": "Symptoms",
+      "summary": "Sudden involuntary muscle jerks, tonic-clonic or visual seizures often initially mistaken for common pediatric epilepsy.",
+      "details": "Overview of myoclonus, occipital/visual symptoms, and seizure patterns associated with Lafora disease.",
+      "prompt": "What seizure and myoclonus symptoms are associated with Lafora disease?"
+    },
+    {
+      "id": 3,
+      "title": "Developmental & Cognitive Changes",
+      "category": "Symptoms",
+      "summary": "Progressive changes in school performance, memory, attention, or developmental milestones.",
+      "details": "Information on cognitive decline and behavioral or learning changes discussed in medical references.",
+      "prompt": "How can Lafora disease affect development and cognition?"
+    },
+    {
+      "id": 4,
+      "title": "Ataxia, Speech & Coordination",
+      "category": "Symptoms",
+      "summary": "Unsteady balance, walking changes, apraxia, or dysarthria (speech difficulty) appearing over time.",
+      "details": "Motor and coordination warning signs that warrant timely evaluation by a neurologist.",
+      "prompt": "What movement or speech symptoms can appear with Lafora disease?"
+    },
+    {
+      "id": 5,
+      "title": "EPM2A & EPM2B Genetics",
+      "category": "Genetics",
+      "summary": "Autosomal recessive variants in EPM2A (laforin) or EPM2B/NHLRC1 (malin) genes on chromosome 6.",
+      "details": "Why genetic testing helps clarify diagnosis compared with relying solely on clinical symptoms.",
+      "prompt": "Which genes are tested for Lafora disease and why does genetic testing matter?"
+    },
+    {
+      "id": 6,
+      "title": "No-Cost Genetic Testing Overview",
+      "category": "Program & Process",
+      "summary": "Patient- or caregiver-initiated sponsored testing initiative referenced with Chelsea's Hope & Probably Genetic.",
+      "details": "Overview of how the no-cost sponsored testing & counseling program is described on the reference page.",
+      "prompt": "How does the no-cost genetic testing program work?"
+    },
+    {
+      "id": 7,
+      "title": "United States Program Availability",
+      "category": "Program & Process",
+      "summary": "Testing through the referenced program is described as limited to individuals residing in the United States.",
+      "details": "Geographic availability details, maintenance notices, and how international families can contact Chelsea's Hope.",
+      "prompt": "Where is the genetic testing program available?"
+    },
+    {
+      "id": 8,
+      "title": "At-Home Sample Kit & Return Pickup",
+      "category": "Kit & Turnaround",
+      "summary": "If eligible through official program screening, a saliva sample kit ships home with return pickup arranged.",
+      "details": "Step-by-step overview of non-invasive at-home sample collection and return shipping.",
+      "prompt": "How does the at-home sample collection kit and return pickup work?"
+    },
+    {
+      "id": 9,
+      "title": "6–8 Week Report Timeline",
+      "category": "Kit & Turnaround",
+      "summary": "Once the laboratory receives returned samples, results are expected in approximately 6 to 8 weeks.",
+      "details": "What to expect while waiting for laboratory sequencing results and verification.",
+      "prompt": "How long does it take to get genetic test results?"
+    },
+    {
+      "id": 10,
+      "title": "Virtual & Phone Genetic Counseling",
+      "category": "Counseling & Contact",
+      "summary": "Included no-cost genetic counseling delivered virtually or by phone to help review results with families.",
+      "details": "How genetic counselors support families and coordinate follow-up with local doctors.",
+      "prompt": "Is genetic counseling included and how do I contact Chelsea's Hope?"
+    }
+  ]
+}

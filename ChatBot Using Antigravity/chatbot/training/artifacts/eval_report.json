@@ -1,0 +1,799 @@
+{
+  "dataset_size": 286,
+  "test_split_size": 58,
+  "intent_distribution": {
+    "contact_program": 28,
+    "fallback": 28,
+    "goodbye": 28,
+    "greet": 28,
+    "program_faq": 30,
+    "questionnaire_action": 30,
+    "start_questionnaire": 28,
+    "symptom_info": 30,
+    "thanks": 28,
+    "urgent_care": 28
+  },
+  "cross_validation_5fold": {
+    "tfidf_logreg": {
+      "mean_accuracy": 0.7765,
+      "std_accuracy": 0.0455
+    },
+    "embedding_cosine": {
+      "mean_accuracy": 0.8286,
+      "std_accuracy": 0.0209
+    },
+    "embedding_svm": {
+      "mean_accuracy": 0.8846,
+      "std_accuracy": 0.0284
+    }
+  },
+  "tfidf_logreg_test": {
+    "model_name": "Baseline: TF-IDF + Logistic Regression",
+    "accuracy": 0.7414,
+    "macro_f1": 0.7244,
+    "weighted_f1": 0.7353,
+    "confusion_matrix": [
+      [
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2
+      ],
+      [
+        0,
+        4,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        6,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        2,
+        4,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        6,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        0,
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        6,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        3,
+        1
+      ],
+      [
+        1,
+        0,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        0,
+        1
+      ]
+    ],
+    "confusion_matrix_text": "actual \\ pred          grt   sym   qst   act   faq   cnt   urg   thx   bye   fbk\n--------------------------------------------------------------------------------\ngreet                    3     0     0     0     0     0     0     0     0     2\nsymptom_info             0     4     0     0     0     1     1     0     0     0\nstart_questionnaire      0     0     6     0     0     0     0     0     0     0\nquestionnaire_action     0     0     2     4     0     0     0     0     0     0\nprogram_faq              0     0     0     0     6     0     0     0     0     0\ncontact_program          0     0     1     0     0     5     0     0     0     0\nurgent_care              0     0     0     0     0     0     6     0     0     0\nthanks                   0     0     1     0     0     0     0     5     0     0\ngoodbye                  1     0     0     0     0     0     1     0     3     1\nfallback                 1     0     0     1     0     1     1     0     0     1",
+    "classification_report": {
+      "greet": {
+        "precision": 0.6,
+        "recall": 0.6,
+        "f1-score": 0.6,
+        "support": 5.0
+      },
+      "symptom_info": {
+        "precision": 1.0,
+        "recall": 0.6666666666666666,
+        "f1-score": 0.8,
+        "support": 6.0
+      },
+      "start_questionnaire": {
+        "precision": 0.6,
+        "recall": 1.0,
+        "f1-score": 0.75,
+        "support": 6.0
+      },
+      "questionnaire_action": {
+        "precision": 0.8,
+        "recall": 0.6666666666666666,
+        "f1-score": 0.7272727272727273,
+        "support": 6.0
+      },
+      "program_faq": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 6.0
+      },
+      "contact_program": {
+        "precision": 0.7142857142857143,
+        "recall": 0.8333333333333334,
+        "f1-score": 0.7692307692307693,
+        "support": 6.0
+      },
+      "urgent_care": {
+        "precision": 0.6666666666666666,
+        "recall": 1.0,
+        "f1-score": 0.8,
+        "support": 6.0
+      },
+      "thanks": {
+        "precision": 1.0,
+        "recall": 0.8333333333333334,
+        "f1-score": 0.9090909090909091,
+        "support": 6.0
+      },
+      "goodbye": {
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1-score": 0.6666666666666666,
+        "support": 6.0
+      },
+      "fallback": {
+        "precision": 0.25,
+        "recall": 0.2,
+        "f1-score": 0.2222222222222222,
+        "support": 5.0
+      },
+      "accuracy": 0.7413793103448276,
+      "macro avg": {
+        "precision": 0.7630952380952382,
+        "recall": 0.73,
+        "f1-score": 0.7244483294483295,
+        "support": 58.0
+      },
+      "weighted avg": {
+        "precision": 0.7747536945812807,
+        "recall": 0.7413793103448276,
+        "f1-score": 0.7352530611151301,
+        "support": 58.0
+      }
+    },
+    "classification_report_text": "                      precision    recall  f1-score   support\n\n               greet       0.60      0.60      0.60         5\n        symptom_info       1.00      0.67      0.80         6\n start_questionnaire       0.60      1.00      0.75         6\nquestionnaire_action       0.80      0.67      0.73         6\n         program_faq       1.00      1.00      1.00         6\n     contact_program       0.71      0.83      0.77         6\n         urgent_care       0.67      1.00      0.80         6\n              thanks       1.00      0.83      0.91         6\n             goodbye       1.00      0.50      0.67         6\n            fallback       0.25      0.20      0.22         5\n\n            accuracy                           0.74        58\n           macro avg       0.76      0.73      0.72        58\n        weighted avg       0.77      0.74      0.74        58\n"
+  },
+  "embedding_cosine_test": {
+    "model_name": "Prototype: all-MiniLM-L6-v2 + Cosine Centroid",
+    "accuracy": 0.8966,
+    "macro_f1": 0.8909,
+    "weighted_f1": 0.8948,
+    "confusion_matrix": [
+      [
+        4,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        5,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        6,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        5,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        6,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        0,
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        6,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        6,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        6,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        3
+      ]
+    ],
+    "confusion_matrix_text": "actual \\ pred          grt   sym   qst   act   faq   cnt   urg   thx   bye   fbk\n--------------------------------------------------------------------------------\ngreet                    4     0     0     0     0     0     0     0     0     1\nsymptom_info             0     5     0     0     1     0     0     0     0     0\nstart_questionnaire      0     0     6     0     0     0     0     0     0     0\nquestionnaire_action     0     0     0     5     0     0     0     1     0     0\nprogram_faq              0     0     0     0     6     0     0     0     0     0\ncontact_program          0     0     1     0     0     5     0     0     0     0\nurgent_care              0     0     0     0     0     0     6     0     0     0\nthanks                   0     0     0     0     0     0     0     6     0     0\ngoodbye                  0     0     0     0     0     0     0     0     6     0\nfallback                 0     0     0     0     1     0     1     0     0     3",
+    "classification_report": {
+      "greet": {
+        "precision": 1.0,
+        "recall": 0.8,
+        "f1-score": 0.8888888888888888,
+        "support": 5.0
+      },
+      "symptom_info": {
+        "precision": 1.0,
+        "recall": 0.8333333333333334,
+        "f1-score": 0.9090909090909091,
+        "support": 6.0
+      },
+      "start_questionnaire": {
+        "precision": 0.8571428571428571,
+        "recall": 1.0,
+        "f1-score": 0.9230769230769231,
+        "support": 6.0
+      },
+      "questionnaire_action": {
+        "precision": 1.0,
+        "recall": 0.8333333333333334,
+        "f1-score": 0.9090909090909091,
+        "support": 6.0
+      },
+      "program_faq": {
+        "precision": 0.75,
+        "recall": 1.0,
+        "f1-score": 0.8571428571428571,
+        "support": 6.0
+      },
+      "contact_program": {
+        "precision": 1.0,
+        "recall": 0.8333333333333334,
+        "f1-score": 0.9090909090909091,
+        "support": 6.0
+      },
+      "urgent_care": {
+        "precision": 0.8571428571428571,
+        "recall": 1.0,
+        "f1-score": 0.9230769230769231,
+        "support": 6.0
+      },
+      "thanks": {
+        "precision": 0.8571428571428571,
+        "recall": 1.0,
+        "f1-score": 0.9230769230769231,
+        "support": 6.0
+      },
+      "goodbye": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 6.0
+      },
+      "fallback": {
+        "precision": 0.75,
+        "recall": 0.6,
+        "f1-score": 0.6666666666666666,
+        "support": 5.0
+      },
+      "accuracy": 0.896551724137931,
+      "macro avg": {
+        "precision": 0.9071428571428571,
+        "recall": 0.89,
+        "f1-score": 0.8909201909201909,
+        "support": 58.0
+      },
+      "weighted avg": {
+        "precision": 0.9082512315270936,
+        "recall": 0.896551724137931,
+        "f1-score": 0.8948216534423432,
+        "support": 58.0
+      }
+    },
+    "classification_report_text": "                      precision    recall  f1-score   support\n\n               greet       1.00      0.80      0.89         5\n        symptom_info       1.00      0.83      0.91         6\n start_questionnaire       0.86      1.00      0.92         6\nquestionnaire_action       1.00      0.83      0.91         6\n         program_faq       0.75      1.00      0.86         6\n     contact_program       1.00      0.83      0.91         6\n         urgent_care       0.86      1.00      0.92         6\n              thanks       0.86      1.00      0.92         6\n             goodbye       1.00      1.00      1.00         6\n            fallback       0.75      0.60      0.67         5\n\n            accuracy                           0.90        58\n           macro avg       0.91      0.89      0.89        58\n        weighted avg       0.91      0.90      0.89        58\n"
+  },
+  "embedding_svm_test": {
+    "model_name": "Upgraded: all-MiniLM-L6-v2 + Calibrated SVM",
+    "accuracy": 0.8966,
+    "macro_f1": 0.8947,
+    "weighted_f1": 0.8959,
+    "confusion_matrix": [
+      [
+        4,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        5,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        5,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        5,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        6,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        1,
+        4,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        6,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        6,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        6,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        5
+      ]
+    ],
+    "confusion_matrix_text": "actual \\ pred          grt   sym   qst   act   faq   cnt   urg   thx   bye   fbk\n--------------------------------------------------------------------------------\ngreet                    4     0     0     0     0     0     0     0     0     1\nsymptom_info             0     5     0     0     0     0     0     0     0     1\nstart_questionnaire      0     0     5     0     0     1     0     0     0     0\nquestionnaire_action     0     0     0     5     0     0     0     1     0     0\nprogram_faq              0     0     0     0     6     0     0     0     0     0\ncontact_program          0     0     1     0     1     4     0     0     0     0\nurgent_care              0     0     0     0     0     0     6     0     0     0\nthanks                   0     0     0     0     0     0     0     6     0     0\ngoodbye                  0     0     0     0     0     0     0     0     6     0\nfallback                 0     0     0     0     0     0     0     0     0     5",
+    "classification_report": {
+      "greet": {
+        "precision": 1.0,
+        "recall": 0.8,
+        "f1-score": 0.8888888888888888,
+        "support": 5.0
+      },
+      "symptom_info": {
+        "precision": 1.0,
+        "recall": 0.8333333333333334,
+        "f1-score": 0.9090909090909091,
+        "support": 6.0
+      },
+      "start_questionnaire": {
+        "precision": 0.8333333333333334,
+        "recall": 0.8333333333333334,
+        "f1-score": 0.8333333333333334,
+        "support": 6.0
+      },
+      "questionnaire_action": {
+        "precision": 1.0,
+        "recall": 0.8333333333333334,
+        "f1-score": 0.9090909090909091,
+        "support": 6.0
+      },
+      "program_faq": {
+        "precision": 0.8571428571428571,
+        "recall": 1.0,
+        "f1-score": 0.9230769230769231,
+        "support": 6.0
+      },
+      "contact_program": {
+        "precision": 0.8,
+        "recall": 0.6666666666666666,
+        "f1-score": 0.7272727272727273,
+        "support": 6.0
+      },
+      "urgent_care": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 6.0
+      },
+      "thanks": {
+        "precision": 0.8571428571428571,
+        "recall": 1.0,
+        "f1-score": 0.9230769230769231,
+        "support": 6.0
+      },
+      "goodbye": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 6.0
+      },
+      "fallback": {
+        "precision": 0.7142857142857143,
+        "recall": 1.0,
+        "f1-score": 0.8333333333333334,
+        "support": 5.0
+      },
+      "accuracy": 0.896551724137931,
+      "macro avg": {
+        "precision": 0.9061904761904762,
+        "recall": 0.8966666666666667,
+        "f1-score": 0.8947163947163949,
+        "support": 58.0
+      },
+      "weighted avg": {
+        "precision": 0.9078817733990148,
+        "recall": 0.896551724137931,
+        "f1-score": 0.8958751975993354,
+        "support": 58.0
+      }
+    },
+    "classification_report_text": "                      precision    recall  f1-score   support\n\n               greet       1.00      0.80      0.89         5\n        symptom_info       1.00      0.83      0.91         6\n start_questionnaire       0.83      0.83      0.83         6\nquestionnaire_action       1.00      0.83      0.91         6\n         program_faq       0.86      1.00      0.92         6\n     contact_program       0.80      0.67      0.73         6\n         urgent_care       1.00      1.00      1.00         6\n              thanks       0.86      1.00      0.92         6\n             goodbye       1.00      1.00      1.00         6\n            fallback       0.71      1.00      0.83         5\n\n            accuracy                           0.90        58\n           macro avg       0.91      0.90      0.89        58\n        weighted avg       0.91      0.90      0.90        58\n"
+  },
+  "saved_model_path": "C:\\Users\\Sivagowri R\\OneDrive\\Desktop\\ChatBot Using Antigravity\\chatbot\\training\\artifacts\\intent_models.joblib",
+  "diagnostic_probes": [
+    {
+      "query": "what symptoms are associated with Lafora disease?",
+      "corrected": "what symptoms are associated with lafora disease?",
+      "intent": "symptom_info",
+      "raw_intent": "symptom_info",
+      "confidence": 0.9463,
+      "cosine_similarity": 0.7864,
+      "safety_override": false,
+      "corrections": [],
+      "suggested_intents": []
+    },
+    {
+      "query": "start the eligibility questionnaire for my child",
+      "corrected": "start the eligibility questionnaire for my child",
+      "intent": "start_questionnaire",
+      "raw_intent": "start_questionnaire",
+      "confidence": 0.9858,
+      "cosine_similarity": 0.7729,
+      "safety_override": false,
+      "corrections": [],
+      "suggested_intents": []
+    },
+    {
+      "query": "actually change my US residence answer to No",
+      "corrected": "actually change my us residence answer to no",
+      "intent": "questionnaire_action",
+      "raw_intent": "questionnaire_action",
+      "confidence": 0.9139,
+      "cosine_similarity": 0.3858,
+      "safety_override": false,
+      "corrections": [],
+      "suggested_intents": []
+    },
+    {
+      "query": "is the genetic testing program available outside the United States?",
+      "corrected": "is the genetic testing program available outside the united states?",
+      "intent": "program_faq",
+      "raw_intent": "program_faq",
+      "confidence": 0.9733,
+      "cosine_similarity": 0.6841,
+      "safety_override": false,
+      "corrections": [],
+      "suggested_intents": []
+    },
+    {
+      "query": "how long does it take to get results after the saliva kit pickup?",
+      "corrected": "how long does it take to get results after the saliva kit pickup?",
+      "intent": "program_faq",
+      "raw_intent": "program_faq",
+      "confidence": 0.9363,
+      "cosine_similarity": 0.4962,
+      "safety_override": false,
+      "corrections": [],
+      "suggested_intents": []
+    },
+    {
+      "query": "what is the email or phone number for Chelsea's Hope?",
+      "corrected": "what is the email or phone number for chelsea's hope?",
+      "intent": "contact_program",
+      "raw_intent": "contact_program",
+      "confidence": 0.9695,
+      "cosine_similarity": 0.6614,
+      "safety_override": false,
+      "corrections": [],
+      "suggested_intents": []
+    },
+    {
+      "query": "my child is having a continuous seizure that wont stop",
+      "corrected": "my child is having a continuous seizure that will not stop",
+      "intent": "urgent_care",
+      "raw_intent": "urgent_care",
+      "confidence": 1.0,
+      "cosine_similarity": 1.0,
+      "safety_override": true,
+      "corrections": [],
+      "suggested_intents": []
+    },
+    {
+      "query": "can you explain EPM2A symtoms and myoclonc epilespy",
+      "corrected": "can you explain epm2a symptoms and myoclonic epilepsy",
+      "intent": "symptom_info",
+      "raw_intent": "symptom_info",
+      "confidence": 0.9715,
+      "cosine_similarity": 0.6217,
+      "safety_override": false,
+      "corrections": [
+        {
+          "original": "symtoms",
+          "corrected": "symptoms",
+          "score": 87.5
+        },
+        {
+          "original": "myoclonc",
+          "corrected": "myoclonic",
+          "score": 88.89
+        },
+        {
+          "original": "epilespy",
+          "corrected": "epilepsy",
+          "score": 87.5
+        }
+      ],
+      "suggested_intents": []
+    },
+    {
+      "query": "skip this question please",
+      "corrected": "skip this question please",
+      "intent": "questionnaire_action",
+      "raw_intent": "questionnaire_action",
+      "confidence": 0.9268,
+      "cosine_similarity": 0.5025,
+      "safety_override": false,
+      "corrections": [],
+      "suggested_intents": []
+    },
+    {
+      "query": "thank you so much for your help",
+      "corrected": "thank you so much for your help",
+      "intent": "thanks",
+      "raw_intent": "thanks",
+      "confidence": 0.9402,
+      "cosine_similarity": 0.6758,
+      "safety_override": false,
+      "corrections": [],
+      "suggested_intents": []
+    },
+    {
+      "query": "bye have a nice day",
+      "corrected": "bye have a nice day",
+      "intent": "goodbye",
+      "raw_intent": "goodbye",
+      "confidence": 0.9716,
+      "cosine_similarity": 0.7366,
+      "safety_override": false,
+      "corrections": [],
+      "suggested_intents": []
+    },
+    {
+      "query": "what is the weather in tokyo tomorrow",
+      "corrected": "what is the weather in tokyo tomorrow",
+      "intent": "fallback",
+      "raw_intent": "fallback",
+      "confidence": 0.8962,
+      "cosine_similarity": 0.2301,
+      "safety_override": false,
+      "corrections": [],
+      "suggested_intents": [
+        "greet",
+        "goodbye"
+      ]
+    }
+  ]
+}

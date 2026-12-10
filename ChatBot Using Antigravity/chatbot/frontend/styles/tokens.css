@@ -1,0 +1,163 @@
+/* ══════════════════════════════════════════════════════════════
+   HAPLO DESIGN SYSTEM TOKENS — adapted for MediCare & MediBot
+   Palette locked strictly to Haplo hues + optical opacities.
+   ══════════════════════════════════════════════════════════════ */
+:root {
+  /* Core brand hues */
+  --bg: #060b14;
+  --bg2: #0d1f38;
+  --bg-deep: #04070d;
+  --bg-glow: #10284a;
+  --bg-mid: #0a1a31;
+  --bg-step: #060d19;
+  --bg-env: #02050a;
+  --ink: #ffffff;
+  --ink-2: rgba(255, 255, 255, 0.72);
+  --ink-3: rgba(255, 255, 255, 0.62);
+  --ink-dark: #091423;
+  --cyan: #8fc3e6;
+  --cyan-bright: #66d9ff;
+  --cyan-deep: #2b6fb0;
+  --orange: #ffb02e;
+  --orange-hot: #ffd27a;
+  --sidebar-bg: rgba(4, 7, 13, 0.90);
+  --sidebar-solid: #091423;
+  --sidebar-ink: #ffffff;
+  --sidebar-muted: rgba(255, 255, 255, 0.72);
+  --sidebar-subtle: rgba(255, 255, 255, 0.62);
+  --sidebar-accent: #8fc3e6;
+  --sidebar-glow: #66d9ff;
+  --sidebar-warn: #ffb02e;
+  --sidebar-border: rgba(255, 255, 255, 0.14);
+  --stage-vignette-edge: rgba(2, 4, 9, 0.55);
+  --mobile-scrim-strong: rgba(4, 8, 15, 0.88);
+  --mobile-scrim-soft: rgba(4, 8, 15, 0.42);
+  --drawer-backdrop-bg: rgba(2, 4, 9, 0.78);
+  --light-stop-1: #ffffff;
+  --light-stop-2: #f3f6fb;
+  --light-stop-3: #e7eef7;
+  --user-bubble-ink: #ffffff;
+
+  /* Semantic UI pairings (derived strictly from palette hues) */
+  --surface-stage: rgba(6, 11, 20, 0.78);
+  --surface-panel: rgba(10, 26, 49, 0.72);
+  --surface-elevated: rgba(13, 31, 56, 0.86);
+  --surface-overlay: rgba(4, 8, 15, 0.94);
+  --surface-glass: rgba(255, 255, 255, 0.06);
+  --surface-glass-hover: rgba(255, 255, 255, 0.12);
+  --surface-cyan-soft: rgba(143, 195, 230, 0.14);
+  --surface-orange-soft: rgba(255, 176, 46, 0.14);
+
+  /* Borders & hairlines */
+  --border-subtle: rgba(255, 255, 255, 0.14);
+  --border-strong: rgba(255, 255, 255, 0.28);
+  --border-cyan: rgba(143, 195, 230, 0.45);
+  --border-orange: rgba(255, 176, 46, 0.55);
+
+  /* Shadows */
+  --shadow-stage: 0 24px 64px rgba(2, 4, 9, 0.65);
+  --shadow-card: 0 12px 32px rgba(2, 4, 9, 0.42);
+  --focus-ring: 0 0 0 2px var(--bg), 0 0 0 4px var(--cyan);
+
+  /* Typography */
+  --font: 'Poppins', 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Fluid type scale calibrated between 375px phone and 1440px desktop */
+  --text-h1: clamp(1.625rem, 1.18rem + 1.88vw, 2.75rem);      /* 26px -> 44px */
+  --text-h2: clamp(1.5rem, 1.14rem + 1.5vw, 2.5rem);         /* 24px -> 40px */
+  --text-h3: clamp(1.0625rem, 0.95rem + 0.45vw, 1.375rem);   /* 17px -> 22px */
+  --text-sub: clamp(0.75rem, 0.68rem + 0.3vw, 0.9375rem);    /* 12px -> 15px */
+  --text-body: clamp(0.875rem, 0.84rem + 0.14vw, 0.9375rem); /* 14px -> 15px */
+  --text-caption: clamp(0.75rem, 0.72rem + 0.08vw, 0.8125rem);
+  --text-label: 0.6875rem; /* 11px */
+
+  /* Spacing scale */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+  --s-8: 64px;
+
+  /* Radii (crisp architectural hairlines; circles reserved for play/cursor nodes) */
+  --r-0: 0px;
+  --r-xs: 2px;
+  --r-sm: 4px;
+  --r-round: 999px;
+
+  /* Container grid */
+  --container-max: 1180px;
+  --gutter: clamp(16px, 4vw, 56px);
+
+  /* Motion timings */
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 180ms;
+  --dur-ui: 240ms;
+  --dur-panel: 650ms;
+  --dur-overlay: 800ms;
+
+  /* Legacy alias bindings for MediBot components */
+  --bg-main: var(--bg);
+  --bg-sidebar: var(--bg-deep);
+  --bg-sidebar-hover: var(--bg2);
+  --bg-surface: var(--surface-panel);
+  --bg-bot-bubble: rgba(13, 31, 56, 0.82);
+  --bg-user-bubble: rgba(43, 111, 176, 0.32);
+  --bg-muted: rgba(255, 255, 255, 0.06);
+  --border: var(--border-subtle);
+  --text-primary: var(--ink);
+  --text-secondary: var(--ink-2);
+  --text-sidebar: var(--ink);
+  --accent: var(--cyan);
+  --accent-hover: var(--cyan-bright);
+  --danger: var(--orange);
+  --danger-bg: var(--surface-orange-soft);
+  --success: var(--cyan);
+  --success-bg: var(--surface-cyan-soft);
+  --shadow: var(--shadow-card);
+}
+
+/* Optional high-contrast light reading mode for clinical chat workspace (strictly tint-matched) */
+html.light {
+  --bg: #f3f6fb;
+  --bg2: #e7eef7;
+  --bg-deep: #091423;
+  --bg-glow: #dce7f5;
+  --bg-mid: #eaf0f8;
+  --ink: #091423;
+  --ink-2: rgba(9, 20, 35, 0.78);
+  --ink-3: rgba(9, 20, 35, 0.65);
+  --surface-stage: rgba(243, 246, 251, 0.96);
+  --surface-panel: #ffffff;
+  --surface-elevated: #ffffff;
+  --surface-glass: rgba(9, 20, 35, 0.05);
+  --surface-glass-hover: rgba(9, 20, 35, 0.10);
+  --surface-cyan-soft: rgba(43, 111, 176, 0.12);
+  --surface-orange-soft: rgba(255, 176, 46, 0.18);
+  --border-subtle: rgba(9, 20, 35, 0.14);
+  --border-strong: rgba(9, 20, 35, 0.28);
+  --border-cyan: rgba(43, 111, 176, 0.48);
+  --cyan: #1f5c99;
+  --cyan-bright: #2b6fb0;
+  --bg-main: #f3f6fb;
+  --bg-sidebar: #091423;
+  --bg-sidebar-hover: #0d1f38;
+  --bg-surface: #ffffff;
+  --bg-bot-bubble: #ffffff;
+  --bg-user-bubble: #0d1f38;
+  --bg-muted: #e7eef7;
+  --border: rgba(9, 20, 35, 0.15);
+  --text-primary: #091423;
+  --text-secondary: rgba(9, 20, 35, 0.74);
+  --text-sidebar: #ffffff;
+  --accent: #2b6fb0;
+  --accent-hover: #1f5c99;
+  --danger: #9a5800;
+  --danger-bg: rgba(255, 176, 46, 0.18);
+  --success: #1f5c99;
+  --success-bg: rgba(43, 111, 176, 0.12);
+  --shadow: 0 10px 28px rgba(9, 20, 35, 0.08);
+}

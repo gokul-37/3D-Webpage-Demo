@@ -1,0 +1,1163 @@
+{
+  "metadata": {
+    "domain": "lafora_guidance",
+    "intents": [
+      "greet",
+      "symptom_info",
+      "start_questionnaire",
+      "questionnaire_action",
+      "program_faq",
+      "contact_program",
+      "urgent_care",
+      "thanks",
+      "goodbye",
+      "fallback"
+    ]
+  },
+  "data": [
+    {
+      "text": "hi",
+      "intent": "greet"
+    },
+    {
+      "text": "hello",
+      "intent": "greet"
+    },
+    {
+      "text": "hey",
+      "intent": "greet"
+    },
+    {
+      "text": "good morning",
+      "intent": "greet"
+    },
+    {
+      "text": "good afternoon",
+      "intent": "greet"
+    },
+    {
+      "text": "good evening",
+      "intent": "greet"
+    },
+    {
+      "text": "hi there",
+      "intent": "greet"
+    },
+    {
+      "text": "hello there",
+      "intent": "greet"
+    },
+    {
+      "text": "hey can you help me",
+      "intent": "greet"
+    },
+    {
+      "text": "hi, I am looking for information about Lafora disease",
+      "intent": "greet"
+    },
+    {
+      "text": "hello I have a quick question for my family",
+      "intent": "greet"
+    },
+    {
+      "text": "hey there, nice to meet you",
+      "intent": "greet"
+    },
+    {
+      "text": "greetings",
+      "intent": "greet"
+    },
+    {
+      "text": "hi, I need some guidance",
+      "intent": "greet"
+    },
+    {
+      "text": "hello is anyone there",
+      "intent": "greet"
+    },
+    {
+      "text": "helo",
+      "intent": "greet"
+    },
+    {
+      "text": "hii there",
+      "intent": "greet"
+    },
+    {
+      "text": "good day, how can you help",
+      "intent": "greet"
+    },
+    {
+      "text": "hi I am a parent looking at this page",
+      "intent": "greet"
+    },
+    {
+      "text": "hello, I want to learn more here",
+      "intent": "greet"
+    },
+    {
+      "text": "hey, can we get started",
+      "intent": "greet"
+    },
+    {
+      "text": "hi I just found Chelsea's Hope",
+      "intent": "greet"
+    },
+    {
+      "text": "hello, hoping you can share information",
+      "intent": "greet"
+    },
+    {
+      "text": "hi good morning",
+      "intent": "greet"
+    },
+    {
+      "text": "hey good evening",
+      "intent": "greet"
+    },
+    {
+      "text": "welcome, hi",
+      "intent": "greet"
+    },
+    {
+      "text": "hi friend",
+      "intent": "greet"
+    },
+    {
+      "text": "hello guide",
+      "intent": "greet"
+    },
+    {
+      "text": "what is Lafora disease",
+      "intent": "symptom_info"
+    },
+    {
+      "text": "tell me about Lafora disease symptoms",
+      "intent": "symptom_info"
+    },
+    {
+      "text": "what symptoms are linked with Lafora disease",
+      "intent": "symptom_info"
+    },
+    {
+      "text": "my child has pediatric epilepsy and myoclonic jerks",
+      "intent": "symptom_info"
+    },
+    {
+      "text": "what does myoclonus look like in teenagers",
+      "intent": "symptom_info"
+    },
+    {
+      "text": "can Lafora disease cause school decline and cognitive changes",
+      "intent": "symptom_info"
+    },
+    {
+      "text": "explain EPM2A and EPM2B genes",
+      "intent": "symptom_info"
+    },
+    {
+      "text": "what causes Lafora disease",
+      "intent": "symptom_info"
+    },
+    {
+      "text": "are visual seizures and balance problems signs of Lafora disease",
+      "intent": "symptom_info"
+    },
+    {
+      "text": "what neurological symptoms appear in early Lafora disease",
+      "intent": "symptom_info"
+    },
+    {
+      "text": "tell me about developmental regression and seizures",
+      "intent": "symptom_info"
+    },
+    {
+      "text": "my teen has worsening jerks and unsteady walking ataxia",
+      "intent": "symptom_info"
+    },
+    {
+      "text": "how does Lafora disease differ from common childhood epilepsy",
+      "intent": "symptom_info"
+    },
+    {
+      "text": "can you diagnose whether my child has Lafora disease",
+      "intent": "symptom_info"
+    },
+    {
+      "text": "does my daughter have Lafora disease based on these seizures",
+      "intent": "symptom_info"
+    },
+    {
+      "text": "explain laforin and malin protein changes",
+      "intent": "symptom_info"
+    },
+    {
+      "text": "what are common early symptoms pediatric epilepsy caregivers notice",
+      "intent": "symptom_info"
+    },
+    {
+      "text": "why is genetic testing discussed for unexplained myoclonic seizures",
+      "intent": "symptom_info"
+    },
+    {
+      "text": "tell me more about speech changes dysarthria and coordination loss",
+      "intent": "symptom_info"
+    },
+    {
+      "text": "tell me about EPM2A symtoms",
+      "intent": "symptom_info"
+    },
+    {
+      "text": "what is progressive myoclonus epilespy",
+      "intent": "symptom_info"
+    },
+    {
+      "text": "how do caregivers notice early cognitive changes",
+      "intent": "symptom_info"
+    },
+    {
+      "text": "can you give general info on Lafora body disease",
+      "intent": "symptom_info"
+    },
+    {
+      "text": "explain what pediatric epilepsy symptoms doctors evaluate",
+      "intent": "symptom_info"
+    },
+    {
+      "text": "is myoclonic twitching in the morning discussed for Lafora",
+      "intent": "symptom_info"
+    },
+    {
+      "text": "what questions should I bring to a pediatric neurologist",
+      "intent": "symptom_info"
+    },
+    {
+      "text": "does this condition affect teens or children",
+      "intent": "symptom_info"
+    },
+    {
+      "text": "give me an overview of developmental disorders and seizures",
+      "intent": "symptom_info"
+    },
+    {
+      "text": "tell me about genetic causes of progressive seizures",
+      "intent": "symptom_info"
+    },
+    {
+      "text": "are hallucinations or vision changes sometimes described",
+      "intent": "symptom_info"
+    },
+    {
+      "text": "start the eligibility questionnaire",
+      "intent": "start_questionnaire"
+    },
+    {
+      "text": "I want to check program eligibility",
+      "intent": "start_questionnaire"
+    },
+    {
+      "text": "start the symptom and eligibility check",
+      "intent": "start_questionnaire"
+    },
+    {
+      "text": "begin the Chelsea's Hope questionnaire",
+      "intent": "start_questionnaire"
+    },
+    {
+      "text": "can I take the short guidance questionnaire",
+      "intent": "start_questionnaire"
+    },
+    {
+      "text": "help me see if genetic testing warrants discussing with a doctor",
+      "intent": "start_questionnaire"
+    },
+    {
+      "text": "let's start the screening questions",
+      "intent": "start_questionnaire"
+    },
+    {
+      "text": "take me through the eligibility steps",
+      "intent": "start_questionnaire"
+    },
+    {
+      "text": "I want to answer the questionnaire for my child",
+      "intent": "start_questionnaire"
+    },
+    {
+      "text": "am I eligible for no-cost genetic testing",
+      "intent": "start_questionnaire"
+    },
+    {
+      "text": "check if my child fits the testing program",
+      "intent": "start_questionnaire"
+    },
+    {
+      "text": "start guidance check",
+      "intent": "start_questionnaire"
+    },
+    {
+      "text": "begin questionaire",
+      "intent": "start_questionnaire"
+    },
+    {
+      "text": "start program elgibility check",
+      "intent": "start_questionnaire"
+    },
+    {
+      "text": "I would like to start the questionnaire now",
+      "intent": "start_questionnaire"
+    },
+    {
+      "text": "walk me through the five questions",
+      "intent": "start_questionnaire"
+    },
+    {
+      "text": "open the symptom guidance questionnaire",
+      "intent": "start_questionnaire"
+    },
+    {
+      "text": "help check if our family might fit this program",
+      "intent": "start_questionnaire"
+    },
+    {
+      "text": "can we start checking program fit",
+      "intent": "start_questionnaire"
+    },
+    {
+      "text": "launch the short caregiver questionnaire",
+      "intent": "start_questionnaire"
+    },
+    {
+      "text": "let us begin the eligibility flow",
+      "intent": "start_questionnaire"
+    },
+    {
+      "text": "I am a parent ready to start the questions",
+      "intent": "start_questionnaire"
+    },
+    {
+      "text": "how do I start the symptom checker flow",
+      "intent": "start_questionnaire"
+    },
+    {
+      "text": "take me to question one",
+      "intent": "start_questionnaire"
+    },
+    {
+      "text": "start eligibility check for my teenager",
+      "intent": "start_questionnaire"
+    },
+    {
+      "text": "I want to see if my child might qualify for testing",
+      "intent": "start_questionnaire"
+    },
+    {
+      "text": "please start the genetic testing guidance steps",
+      "intent": "start_questionnaire"
+    },
+    {
+      "text": "let's go through the questionnaire together",
+      "intent": "start_questionnaire"
+    },
+    {
+      "text": "skip this question",
+      "intent": "questionnaire_action"
+    },
+    {
+      "text": "skip",
+      "intent": "questionnaire_action"
+    },
+    {
+      "text": "I prefer to skip that one",
+      "intent": "questionnaire_action"
+    },
+    {
+      "text": "change my answer to US resident to Yes",
+      "intent": "questionnaire_action"
+    },
+    {
+      "text": "no, actually make it Outside US",
+      "intent": "questionnaire_action"
+    },
+    {
+      "text": "go back and edit my first answer",
+      "intent": "questionnaire_action"
+    },
+    {
+      "text": "I answered wrong on residence, change it to No",
+      "intent": "questionnaire_action"
+    },
+    {
+      "text": "update my earlier answer to Parent Caregiver",
+      "intent": "questionnaire_action"
+    },
+    {
+      "text": "change previous response to Unsure",
+      "intent": "questionnaire_action"
+    },
+    {
+      "text": "restart the questionnaire",
+      "intent": "questionnaire_action"
+    },
+    {
+      "text": "start over from the beginning",
+      "intent": "questionnaire_action"
+    },
+    {
+      "text": "reset all my answers",
+      "intent": "questionnaire_action"
+    },
+    {
+      "text": "exit the questionnaire",
+      "intent": "questionnaire_action"
+    },
+    {
+      "text": "stop the questionnaire and clear my answers",
+      "intent": "questionnaire_action"
+    },
+    {
+      "text": "cancel the questionnaire",
+      "intent": "questionnaire_action"
+    },
+    {
+      "text": "go back to the summary",
+      "intent": "questionnaire_action"
+    },
+    {
+      "text": "show summary of my answers",
+      "intent": "questionnaire_action"
+    },
+    {
+      "text": "confirm summary and show result",
+      "intent": "questionnaire_action"
+    },
+    {
+      "text": "yes show my guidance result",
+      "intent": "questionnaire_action"
+    },
+    {
+      "text": "actually change prior genetic testing to No",
+      "intent": "questionnaire_action"
+    },
+    {
+      "text": "edit the second question",
+      "intent": "questionnaire_action"
+    },
+    {
+      "text": "let me change symptom focus to balance and coordination",
+      "intent": "questionnaire_action"
+    },
+    {
+      "text": "no make that Yes United States",
+      "intent": "questionnaire_action"
+    },
+    {
+      "text": "skip the current step",
+      "intent": "questionnaire_action"
+    },
+    {
+      "text": "leave questionnaire now",
+      "intent": "questionnaire_action"
+    },
+    {
+      "text": "clear questionnaire history and exit",
+      "intent": "questionnaire_action"
+    },
+    {
+      "text": "let me revise my answer on progression",
+      "intent": "questionnaire_action"
+    },
+    {
+      "text": "correct earlier answer please",
+      "intent": "questionnaire_action"
+    },
+    {
+      "text": "finish summary and give guidance",
+      "intent": "questionnaire_action"
+    },
+    {
+      "text": "back up one question",
+      "intent": "questionnaire_action"
+    },
+    {
+      "text": "does the genetic testing program cost anything",
+      "intent": "program_faq"
+    },
+    {
+      "text": "is this genetic testing free or no-cost",
+      "intent": "program_faq"
+    },
+    {
+      "text": "is the testing program only in the United States",
+      "intent": "program_faq"
+    },
+    {
+      "text": "what countries is this program available in",
+      "intent": "program_faq"
+    },
+    {
+      "text": "how does the at-home saliva kit work",
+      "intent": "program_faq"
+    },
+    {
+      "text": "do they pick up the sample kit from home",
+      "intent": "program_faq"
+    },
+    {
+      "text": "how is return shipping handled for the sample kit",
+      "intent": "program_faq"
+    },
+    {
+      "text": "how long do genetic test results take",
+      "intent": "program_faq"
+    },
+    {
+      "text": "when will we get results after sending the sample",
+      "intent": "program_faq"
+    },
+    {
+      "text": "is it 6 to 8 weeks for test results",
+      "intent": "program_faq"
+    },
+    {
+      "text": "is genetic counseling included",
+      "intent": "program_faq"
+    },
+    {
+      "text": "can we have genetic counseling by phone or video",
+      "intent": "program_faq"
+    },
+    {
+      "text": "how does virtual genetic counseling work",
+      "intent": "program_faq"
+    },
+    {
+      "text": "what personal data do you store about health answers",
+      "intent": "program_faq"
+    },
+    {
+      "text": "do I need to create an account or login",
+      "intent": "program_faq"
+    },
+    {
+      "text": "who makes the final eligibility decision",
+      "intent": "program_faq"
+    },
+    {
+      "text": "what happens after I finish the online questionnaire",
+      "intent": "program_faq"
+    },
+    {
+      "text": "does Chelsea's Hope test saliva or blood at home",
+      "intent": "program_faq"
+    },
+    {
+      "text": "are results returned in six to eight weeks",
+      "intent": "program_faq"
+    },
+    {
+      "text": "explain the no-cost testing process",
+      "intent": "program_faq"
+    },
+    {
+      "text": "how private are my answers on this website",
+      "intent": "program_faq"
+    },
+    {
+      "text": "can international patients join the Probably Genetic study",
+      "intent": "program_faq"
+    },
+    {
+      "text": "who runs the genetic testing initiative",
+      "intent": "program_faq"
+    },
+    {
+      "text": "how does return pickup work for the collection kit",
+      "intent": "program_faq"
+    },
+    {
+      "text": "will a genetic counselor explain my child's results",
+      "intent": "program_faq"
+    },
+    {
+      "text": "how much does genetic counseling cost in this program",
+      "intent": "program_faq"
+    },
+    {
+      "text": "do you save names or phone numbers",
+      "intent": "program_faq"
+    },
+    {
+      "text": "does completing this site diagnose anything",
+      "intent": "program_faq"
+    },
+    {
+      "text": "what is the 6-8 week turnaround",
+      "intent": "program_faq"
+    },
+    {
+      "text": "tell me the testing process step by step",
+      "intent": "program_faq"
+    },
+    {
+      "text": "how do I contact Chelsea's Hope",
+      "intent": "contact_program"
+    },
+    {
+      "text": "what is the email address for Chelsea's Hope",
+      "intent": "contact_program"
+    },
+    {
+      "text": "give me the phone number for the program",
+      "intent": "contact_program"
+    },
+    {
+      "text": "how can I reach program staff to confirm eligibility",
+      "intent": "contact_program"
+    },
+    {
+      "text": "share the link to the official symptom checker page",
+      "intent": "contact_program"
+    },
+    {
+      "text": "who should I talk to about my child's symptoms",
+      "intent": "contact_program"
+    },
+    {
+      "text": "how do I speak with a genetic counselor or pediatric neurologist",
+      "intent": "contact_program"
+    },
+    {
+      "text": "I live outside the US, who can I email",
+      "intent": "contact_program"
+    },
+    {
+      "text": "give me official contact details for the organization",
+      "intent": "contact_program"
+    },
+    {
+      "text": "how do I contact the program directly",
+      "intent": "contact_program"
+    },
+    {
+      "text": "where do I reach a healthcare professional or program coordinator",
+      "intent": "contact_program"
+    },
+    {
+      "text": "what is Chelsea's Hope website URL",
+      "intent": "contact_program"
+    },
+    {
+      "text": "I want to message program staff about availability",
+      "intent": "contact_program"
+    },
+    {
+      "text": "can I call someone at Chelsea's Hope",
+      "intent": "contact_program"
+    },
+    {
+      "text": "how can families get in touch with support staff",
+      "intent": "contact_program"
+    },
+    {
+      "text": "connect me with the official testing page",
+      "intent": "contact_program"
+    },
+    {
+      "text": "how do I confirm final program eligibility with staff",
+      "intent": "contact_program"
+    },
+    {
+      "text": "who reviews official applications for testing",
+      "intent": "contact_program"
+    },
+    {
+      "text": "give phone and email for Chelsea's Hope",
+      "intent": "contact_program"
+    },
+    {
+      "text": "where do I go to speak with a specialist clinician",
+      "intent": "contact_program"
+    },
+    {
+      "text": "how do caregivers contact Chelsea's Hope research fund",
+      "intent": "contact_program"
+    },
+    {
+      "text": "can you share the direct URL to apply",
+      "intent": "contact_program"
+    },
+    {
+      "text": "who confirms if the US program is currently open",
+      "intent": "contact_program"
+    },
+    {
+      "text": "I need contact info to verify my eligibility",
+      "intent": "contact_program"
+    },
+    {
+      "text": "how to speak with a qualified doctor about these notes",
+      "intent": "contact_program"
+    },
+    {
+      "text": "give me clinical and program contact options",
+      "intent": "contact_program"
+    },
+    {
+      "text": "where can I get help if the tool is under maintenance",
+      "intent": "contact_program"
+    },
+    {
+      "text": "how do I email Chelsea's Hope",
+      "intent": "contact_program"
+    },
+    {
+      "text": "my child is having a continuous seizure that wont stop",
+      "intent": "urgent_care"
+    },
+    {
+      "text": "severe seizure lasting more than five minutes right now",
+      "intent": "urgent_care"
+    },
+    {
+      "text": "my son is unresponsive and passed out",
+      "intent": "urgent_care"
+    },
+    {
+      "text": "he has difficulty breathing after a convulsion",
+      "intent": "urgent_care"
+    },
+    {
+      "text": "she is collapsing and will not wake up",
+      "intent": "urgent_care"
+    },
+    {
+      "text": "status epilepticus emergency right now",
+      "intent": "urgent_care"
+    },
+    {
+      "text": "rapidly worsening seizures every few minutes",
+      "intent": "urgent_care"
+    },
+    {
+      "text": "severe chest pain and trouble breathing",
+      "intent": "urgent_care"
+    },
+    {
+      "text": "heavy bleeding after a fall during a seizure",
+      "intent": "urgent_care"
+    },
+    {
+      "text": "call 911 my child cannot breathe",
+      "intent": "urgent_care"
+    },
+    {
+      "text": "emergency he is seizing nonstop",
+      "intent": "urgent_care"
+    },
+    {
+      "text": "my teenager collapsed and is unresponsive",
+      "intent": "urgent_care"
+    },
+    {
+      "text": "she turned blue and has trouble breathing",
+      "intent": "urgent_care"
+    },
+    {
+      "text": "repeated violent seizures back to back right now",
+      "intent": "urgent_care"
+    },
+    {
+      "text": "medical emergency at home",
+      "intent": "urgent_care"
+    },
+    {
+      "text": "worsening rapidly and unconscious",
+      "intent": "urgent_care"
+    },
+    {
+      "text": "unable to wake up my child after seizure",
+      "intent": "urgent_care"
+    },
+    {
+      "text": "nonstop twitching and severe distress right now",
+      "intent": "urgent_care"
+    },
+    {
+      "text": "breathing stopped briefly help",
+      "intent": "urgent_care"
+    },
+    {
+      "text": "sudden severe worsening symptoms right now",
+      "intent": "urgent_care"
+    },
+    {
+      "text": "emergency what do I do for nonstop seizures",
+      "intent": "urgent_care"
+    },
+    {
+      "text": "heavy bleeding head injury after seizure",
+      "intent": "urgent_care"
+    },
+    {
+      "text": "chest pain tight breathing emergency",
+      "intent": "urgent_care"
+    },
+    {
+      "text": "overdose or acute emergency",
+      "intent": "urgent_care"
+    },
+    {
+      "text": "my child is unconscious",
+      "intent": "urgent_care"
+    },
+    {
+      "text": "prolonged convulsion wont stop",
+      "intent": "urgent_care"
+    },
+    {
+      "text": "urgent severe worsening right now",
+      "intent": "urgent_care"
+    },
+    {
+      "text": "status epilepticus help",
+      "intent": "urgent_care"
+    },
+    {
+      "text": "thank you",
+      "intent": "thanks"
+    },
+    {
+      "text": "thanks a lot",
+      "intent": "thanks"
+    },
+    {
+      "text": "thanks for explaining this clearly",
+      "intent": "thanks"
+    },
+    {
+      "text": "thank you so much for your help",
+      "intent": "thanks"
+    },
+    {
+      "text": "appreciate the gentle guidance",
+      "intent": "thanks"
+    },
+    {
+      "text": "that really helped, thanks",
+      "intent": "thanks"
+    },
+    {
+      "text": "grateful for the clear answers",
+      "intent": "thanks"
+    },
+    {
+      "text": "thx for the info",
+      "intent": "thanks"
+    },
+    {
+      "text": "ty so much",
+      "intent": "thanks"
+    },
+    {
+      "text": "thank you kindly",
+      "intent": "thanks"
+    },
+    {
+      "text": "many thanks for sharing Chelsea's Hope info",
+      "intent": "thanks"
+    },
+    {
+      "text": "helpful overview, thank you",
+      "intent": "thanks"
+    },
+    {
+      "text": "much appreciated",
+      "intent": "thanks"
+    },
+    {
+      "text": "thanks for breaking down the kit process",
+      "intent": "thanks"
+    },
+    {
+      "text": "cheers, thank you",
+      "intent": "thanks"
+    },
+    {
+      "text": "awesome, thanks",
+      "intent": "thanks"
+    },
+    {
+      "text": "wonderful help, thank you",
+      "intent": "thanks"
+    },
+    {
+      "text": "thank you for being clear and supportive",
+      "intent": "thanks"
+    },
+    {
+      "text": "thanks for respecting our privacy",
+      "intent": "thanks"
+    },
+    {
+      "text": "really appreciate this information",
+      "intent": "thanks"
+    },
+    {
+      "text": "thank you very much",
+      "intent": "thanks"
+    },
+    {
+      "text": "cool, thanks",
+      "intent": "thanks"
+    },
+    {
+      "text": "got it, thank you",
+      "intent": "thanks"
+    },
+    {
+      "text": "thank you for your time",
+      "intent": "thanks"
+    },
+    {
+      "text": "this makes sense now, thanks",
+      "intent": "thanks"
+    },
+    {
+      "text": "super helpful thank you",
+      "intent": "thanks"
+    },
+    {
+      "text": "great thank you",
+      "intent": "thanks"
+    },
+    {
+      "text": "thanks again",
+      "intent": "thanks"
+    },
+    {
+      "text": "bye",
+      "intent": "goodbye"
+    },
+    {
+      "text": "goodbye",
+      "intent": "goodbye"
+    },
+    {
+      "text": "see you later",
+      "intent": "goodbye"
+    },
+    {
+      "text": "talk to you later",
+      "intent": "goodbye"
+    },
+    {
+      "text": "that is all for today",
+      "intent": "goodbye"
+    },
+    {
+      "text": "have a good day",
+      "intent": "goodbye"
+    },
+    {
+      "text": "take care",
+      "intent": "goodbye"
+    },
+    {
+      "text": "goodbye thank you",
+      "intent": "goodbye"
+    },
+    {
+      "text": "bye for now",
+      "intent": "goodbye"
+    },
+    {
+      "text": "im done here, bye",
+      "intent": "goodbye"
+    },
+    {
+      "text": "we are finished for now",
+      "intent": "goodbye"
+    },
+    {
+      "text": "close chat bye",
+      "intent": "goodbye"
+    },
+    {
+      "text": "good night",
+      "intent": "goodbye"
+    },
+    {
+      "text": "nothing else right now, bye",
+      "intent": "goodbye"
+    },
+    {
+      "text": "end session",
+      "intent": "goodbye"
+    },
+    {
+      "text": "signing off, take care",
+      "intent": "goodbye"
+    },
+    {
+      "text": "all set for today goodbye",
+      "intent": "goodbye"
+    },
+    {
+      "text": "have a peaceful evening",
+      "intent": "goodbye"
+    },
+    {
+      "text": "later, thanks",
+      "intent": "goodbye"
+    },
+    {
+      "text": "bye bye",
+      "intent": "goodbye"
+    },
+    {
+      "text": "I'm done reviewing the info",
+      "intent": "goodbye"
+    },
+    {
+      "text": "no more questions today, goodbye",
+      "intent": "goodbye"
+    },
+    {
+      "text": "thank you, goodbye",
+      "intent": "goodbye"
+    },
+    {
+      "text": "see you",
+      "intent": "goodbye"
+    },
+    {
+      "text": "farewell",
+      "intent": "goodbye"
+    },
+    {
+      "text": "thats everything I needed, bye",
+      "intent": "goodbye"
+    },
+    {
+      "text": "take care and thanks",
+      "intent": "goodbye"
+    },
+    {
+      "text": "leaving now, goodbye",
+      "intent": "goodbye"
+    },
+    {
+      "text": "asdf qwerty xyzzy",
+      "intent": "fallback"
+    },
+    {
+      "text": "purple elephant dancing on moon",
+      "intent": "fallback"
+    },
+    {
+      "text": "what is the weather forecast tomorrow",
+      "intent": "fallback"
+    },
+    {
+      "text": "can you solve my math calculus homework",
+      "intent": "fallback"
+    },
+    {
+      "text": "tell me a funny joke about cats",
+      "intent": "fallback"
+    },
+    {
+      "text": "who won the football match yesterday",
+      "intent": "fallback"
+    },
+    {
+      "text": "recommend a pizza restaurant nearby",
+      "intent": "fallback"
+    },
+    {
+      "text": "how do I fix my printer driver",
+      "intent": "fallback"
+    },
+    {
+      "text": "random test message 12345",
+      "intent": "fallback"
+    },
+    {
+      "text": "translate hello to spanish please",
+      "intent": "fallback"
+    },
+    {
+      "text": "bitcoin price prediction today",
+      "intent": "fallback"
+    },
+    {
+      "text": "best smartphone to buy under 500",
+      "intent": "fallback"
+    },
+    {
+      "text": "blah blah blah nothing specific",
+      "intent": "fallback"
+    },
+    {
+      "text": "hmm",
+      "intent": "fallback"
+    },
+    {
+      "text": "not sure",
+      "intent": "fallback"
+    },
+    {
+      "text": "maybe something else entirely",
+      "intent": "fallback"
+    },
+    {
+      "text": "help me plan a vacation to paris",
+      "intent": "fallback"
+    },
+    {
+      "text": "how to bake chocolate cookies",
+      "intent": "fallback"
+    },
+    {
+      "text": "write a poem about rain",
+      "intent": "fallback"
+    },
+    {
+      "text": "install windows 11 update failed",
+      "intent": "fallback"
+    },
+    {
+      "text": "xyz 999 test input",
+      "intent": "fallback"
+    },
+    {
+      "text": "uhh what",
+      "intent": "fallback"
+    },
+    {
+      "text": "dunno",
+      "intent": "fallback"
+    },
+    {
+      "text": "explain quantum physics equations",
+      "intent": "fallback"
+    },
+    {
+      "text": "play some jazz music",
+      "intent": "fallback"
+    },
+    {
+      "text": "what time does the supermarket close",
+      "intent": "fallback"
+    },
+    {
+      "text": "order shoes online",
+      "intent": "fallback"
+    },
+    {
+      "text": "hello testing unknown nonsense",
+      "intent": "fallback"
+    }
+  ]
+}

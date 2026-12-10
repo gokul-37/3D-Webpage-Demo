@@ -1,0 +1,72 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: medibot-postgres
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-medicare}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-medicare_pass}
+      POSTGRES_DB: ${POSTGRES_DB:-hospital_db}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-medicare} -d ${POSTGRES_DB:-hospital_db}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    container_name: medibot-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  hospital-api:
+    build:
+      context: .
+      dockerfile: hospital_api/Dockerfile
+    container_name: medibot-hospital-api
+    environment:
+      DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER:-medicare}:${POSTGRES_PASSWORD:-medicare_pass}@postgres:5432/${POSTGRES_DB:-hospital_db}
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:-medicare-hospital-jwt-secret-key-2026}
+      JWT_ALGORITHM: HS256
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  chatbot:
+    build:
+      context: .
+      dockerfile: chatbot/Dockerfile
+    container_name: medibot-chatbot
+    environment:
+      DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER:-medicare}:${POSTGRES_PASSWORD:-medicare_pass}@postgres:5432/${POSTGRES_DB:-hospital_db}
+      REDIS_URL: redis://redis:6379/0
+      HOSPITAL_API_URL: http://hospital-api:8000
+      USE_HTTP_HOSPITAL_API: "true"
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:-medicare-hospital-jwt-secret-key-2026}
+      JWT_ALGORITHM: HS256
+      STREAM_TOKEN_DELAY_SECONDS: "0.025"
+    ports:
+      - "8001:8001"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      hospital-api:
+        condition: service_started
+
+volumes:
+  postgres_data:
+  redis_data:

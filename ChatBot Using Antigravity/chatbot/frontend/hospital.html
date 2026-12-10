@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en" class="js-anim">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#060b14" />
+  <title>MediCare · MediBot — Guided Hospital Care &amp; Specialist Booking</title>
+  <meta name="description"
+    content="MediCare Cloud General Hospital — pinned 3D helix triage showcase powered by MediBot classical NLP, interactive calendar slots and spoken English guidance." />
+  <link rel="canonical" href="/hospital-site" />
+  <meta property="og:title" content="MediCare · MediBot — Guided Hospital Care" />
+  <meta property="og:description"
+    content="Book verified specialists, check calendar availability and get clinical FAQs exclusively through MediBot." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="MediCare · MediBot — Guided Hospital Care" />
+  <meta name="twitter:description"
+    content="Book verified specialists and live calendar slots strictly through MediBot." />
+  <link rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='3' fill='%23ffffff'/%3E%3Cpath d='M7 24V8h4.2l4.8 8.2L20.8 8H25v16h-3.6V14.4l-4.2 7h-2.4l-4.2-7V24z' fill='%23091423'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    /* Critical shell paint styles to eliminate flash before stylesheet loads */
+    :root {
+      --bg: #060b14;
+      --ink: #ffffff;
+      --ink-dark: #091423;
+    }
+
+    html,
+    body {
+      margin: 0;
+      background: #060b14;
+      color: #ffffff;
+    }
+
+    .pre {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: #04070d;
+      display: grid;
+      place-items: center;
+    }
+  </style>
+  <script>
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      document.documentElement.classList.add("reduced");
+    }
+  </script>
+  <link rel="stylesheet" href="/static/assets/vendor/lenis.css" />
+  <link rel="stylesheet" href="/static/styles/tokens.css" />
+  <link rel="stylesheet" href="/static/styles/base.css" />
+  <link rel="stylesheet" href="/static/styles/hero-stage.css" />
+</head>
+
+<body>
+  <a class="skip-link" href="#top">Skip to main content</a>
+
+  <!-- Preloader -->
+  <div class="pre" id="pre" aria-hidden="true">
+    <div class="pre__inner">
+      <div class="pre__mark">M</div>
+      <div class="pre__rail"><i id="preFill"></i></div>
+      <div class="pre__meta"><span id="preNum">00</span><span>initializing</span></div>
+    </div>
+  </div>
+
+  <!-- Custom pointer cursor (desktop fine pointer only) -->
+  <div class="cur" id="cur" aria-hidden="true"></div>
+  <div class="cur-ring" id="curRing" aria-hidden="true"><span id="curLabel"></span></div>
+
+  <!-- Pinned 3D WebGL Double-Helix Stage -->
+  <div class="stage" id="stage" aria-hidden="true">
+    <div class="stage__bg"></div>
+    <canvas id="gl"></canvas>
+    <div class="stage__vignette"></div>
+  </div>
+
+  <!-- HUD Navigation -->
+  <header class="hud">
+    <a class="hud__brand" href="#top" data-cur="care">
+      <span class="hud__brand-dot" aria-hidden="true"></span>
+      <span>Chelsea's Hope · Lafora Guide</span>
+    </a>
+
+    <a class="hud__logo" href="#top" data-cur="home" aria-label="Lafora Guidance home">
+      <span class="hud__logo-mark">L</span>
+    </a>
+
+    <div class="hud__actions">
+      <a class="hud__link" href="/" data-cur="chat">
+        <span class="hud__link-full">Full Lafora Guide →</span>
+        <span class="hud__link-short">Guide →</span>
+      </a>
+      <button class="hud__menu" type="button" data-cur="menu" aria-haspopup="true" aria-expanded="false"
+        aria-controls="menu">
+        menu
+      </button>
+    </div>
+  </header>
+
+  <aside class="hud-side" aria-hidden="true">
+    <div class="hud-side__idx"><span id="hudIdx">01</span><i></i><span>04</span></div>
+    <div class="hud-side__rail"><i id="hudFill"></i></div>
+  </aside>
+
+  <!-- Pinned Copy Beats Scrubbed Along the Helix Flight -->
+  <main class="copy" id="top">
+    <section class="panel panel--hero" data-panel="1" aria-label="Introduction">
+      <h1 class="h h--1">
+        <span class="ln"><span>Find the right lab test</span></span>
+        <span class="ln"><span>for your health and</span></span>
+        <span class="ln"><span>book in seconds.</span></span>
+      </h1>
+      <p class="sub">
+        <span class="ln"><span>Explore Lafora disease symptoms and check US</span></span>
+        <span class="ln"><span>no-cost genetic testing guidance in chat.</span></span>
+      </p>
+      <button class="lnk ln" type="button" data-cur="book" data-chat-prompt="Start the eligibility questionnaire">
+        <span><i class="chev" aria-hidden="true"></i>Start Guidance Check</span>
+      </button>
+    </section>
+
+    <div class="watch panel" data-panel="1w">
+      <button class="watch__btn" type="button" data-cur="audio"
+        aria-label="Hear English voice introduction and open MediBot">
+        <span class="watch__disc">
+          <svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true">
+            <path d="M8 5v14l11-7z" fill="#091423" />
+          </svg>
+        </span>
+      </button>
+      <span class="watch__label">Hear Lafora Guide</span>
+    </div>
+
+    <section class="panel panel--two" data-panel="2" aria-label="Symptom education and screening overview">
+      <h2 class="h h--2">
+        <span class="ln"><span>Which symptoms and</span></span>
+        <span class="ln"><span>genes matter first?</span></span>
+      </h2>
+      <p class="sub">
+        <span class="ln"><span>Learn about myoclonic jerks, pediatric seizures,</span></span>
+        <span class="ln"><span>developmental changes, and EPM2A / EPM2B.</span></span>
+      </p>
+      <button class="lnk ln" type="button" data-cur="tests" data-open-specialists="1">
+        <span><i class="chev" aria-hidden="true"></i>Explore guidance topics</span>
+      </button>
+    </section>
+
+    <section class="panel panel--three" data-panel="3" aria-label="At-home testing kit and genetic counseling overview">
+      <h2 class="h h--2">
+        <span class="ln"><span>How does at-home</span></span>
+        <span class="ln"><span>saliva testing and</span></span>
+        <span class="ln"><span>counseling work?</span></span>
+      </h2>
+      <p class="sub">
+        <span class="ln"><span>Eligible US families receive a home kit with return</span></span>
+        <span class="ln"><span>pickup, ~6–8 week results, and virtual counseling.</span></span>
+      </p>
+      <button class="lnk ln" type="button" data-cur="calendar" data-chat-prompt="Start the eligibility questionnaire">
+        <span><i class="chev" aria-hidden="true"></i>Start 5-step checker</span>
+      </button>
+    </section>
+  </main>
+
+  <!-- 340vh Scroll Track -->
+  <div class="track" id="track" aria-hidden="true"></div>
+
+  <!-- Below-Scroll Genetic-Testing Lab & Offerings Section -->
+  <section class="lab-band" id="lab-overview" aria-labelledby="lab-overview-title">
+    <div class="lab-band__inner">
+      <div class="lab-band__head">
+        <div>
+          <div class="lab-band__eyebrow">Chelsea's Hope &amp; Probably Genetic · Testing Lab &amp; Offerings</div>
+          <h2 class="h h--2" id="lab-overview-title">What the Genetic-Testing Lab Provides After Screening</h2>
+          <p class="lab-band__lead">
+            For families exploring pediatric epilepsy, myoclonic jerks, or developmental changes associated with Lafora disease,
+            here is what the referenced no-cost program and partner testing laboratory provide after completing the questionnaire
+            and receiving official program-staff review.
+          </p>
+        </div>
+        <div class="lab-band__actions">
+          <button
+            class="lab-btn lab-btn--primary"
+            type="button"
+            data-chat-prompt="Start the eligibility questionnaire"
+          >
+            Start 5-Step Questionnaire
+          </button>
+          <a class="lab-btn lab-btn--ghost" href="/">Full MediBot Chat</a>
+          <button class="lab-btn lab-btn--ghost" type="button" data-scroll="#top">↑ Back to 3D Helix</button>
+        </div>
+      </div>
+
+      <div class="lab-offerings-grid">
+        <article class="lab-card">
+          <span class="lab-card__tag">Lab Scope · Genetics</span>
+          <h3 class="lab-card__title">EPM2A &amp; EPM2B (NHLRC1) Testing Focus</h3>
+          <p class="lab-card__body">
+            Evaluates inherited genetic variants associated with Lafora disease alongside overlapping pediatric epilepsy presentations.
+            Laboratory results must be interpreted clinically—this site does not diagnose or rule out Lafora disease.
+          </p>
+        </article>
+
+        <article class="lab-card">
+          <span class="lab-card__tag">Sample Kit · Home Shipping</span>
+          <h3 class="lab-card__title">At-Home Saliva Collection &amp; Return Pickup</h3>
+          <p class="lab-card__body">
+            When program staff determine an applicant qualifies under official rules, a non-invasive at-home saliva kit is shipped
+            directly to their US residence with return pickup arranged back to the laboratory.
+          </p>
+        </article>
+
+        <article class="lab-card">
+          <span class="lab-card__tag">Reporting · Expected Window</span>
+          <h3 class="lab-card__title">Approximately 6–8 Week Lab Turnaround</h3>
+          <p class="lab-card__body">
+            Once the laboratory receives the returned saliva sample kit, genetic testing results are expected in approximately
+            6 to 8 weeks before counseling review.
+          </p>
+        </article>
+
+        <article class="lab-card">
+          <span class="lab-card__tag">Care Support · Included</span>
+          <h3 class="lab-card__title">Virtual or Phone Genetic Counseling</h3>
+          <p class="lab-card__body">
+            The referenced initiative includes genetic counseling at no cost for eligible participants, delivered virtually or by
+            phone to walk through results and coordinate follow-up with a pediatric neurologist or care team.
+          </p>
+        </article>
+      </div>
+
+      <div class="lab-scope-grid">
+        <div class="lab-panel-box">
+          <h3 class="lab-panel-box__title">Step-by-Step Testing Pathway</h3>
+          <ol class="lab-steps-list">
+            <li><strong>1. Complete Brief Questionnaire:</strong> Answer or skip the 5 guidance questions here or on the official portal—no account or identifying personal data is stored here.</li>
+            <li><strong>2. Program Staff Eligibility Confirmation:</strong> Official Chelsea's Hope / Probably Genetic staff review applications against formal criteria (this tool does not decide final eligibility).</li>
+            <li><strong>3. Home Saliva Kit &amp; Lab Processing:</strong> Eligible United States residents receive a shipped saliva collection kit with return pickup to the laboratory.</li>
+            <li><strong>4. Results (~6–8 Weeks) &amp; Counseling:</strong> Expected reporting window of 6–8 weeks after lab receipt, supported by virtual or telephone genetic counseling.</li>
+          </ol>
+        </div>
+
+        <div class="lab-panel-box">
+          <h3 class="lab-panel-box__title">Geographic Availability, Policy &amp; Contact</h3>
+          <p class="lab-contact-meta">
+            <strong>United States Availability:</strong> The referenced Chelsea's Hope symptom checker states testing is available
+            for individuals living in the United States; tool access may vary during program maintenance.<br /><br />
+            <strong>Official Portal:</strong>
+            <a href="https://chelseashope.org/lafora-disease-symptom-checker/" target="_blank" rel="noopener">
+              chelseashope.org/lafora-disease-symptom-checker
+            </a><br />
+            <strong>Program Contact:</strong> Chelsea's Hope Lafora Children Research Fund · Email <code>info@chelseashope.org</code> · Phone <code>859-913-0575</code>
+          </p>
+          <div class="lab-urgent-note">
+            <strong>Urgent Symptoms Notice:</strong> This informational guide cannot diagnose or triage medical emergencies. If someone experiences continuous or rapidly worsening seizures, breathing difficulty, or unresponsiveness, call <strong>911</strong> or local emergency services immediately.
+          </div>
+        </div>
+      </div>
+
+      <div class="lab-topics-head">
+        <h3>Explore Detailed Symptom, Lab &amp; Program Topics</h3>
+        <button class="lab-btn lab-btn--ghost" type="button" data-open-specialists="1">Open Drawer View</button>
+      </div>
+      <div class="spec-filters" id="lab-topics-filters" role="group" aria-label="Filter lab and symptom topics"></div>
+      <div class="spec-grid" id="lab-topics-grid" aria-live="polite">Loading lab and guidance topics...</div>
+    </div>
+  </section>
+
+  <!-- Minimal Clinical Disclaimer & Beat Jump Footer -->
+  <footer class="stage-footer">
+    <span>Urgent seizure crisis? Call <strong>911</strong> · Educational guidance only (staff confirm final
+      eligibility)</span>
+    <button type="button" data-scroll="#triage">Overview</button>
+    <button type="button" data-scroll="#calendar">Testing Kit</button>
+    <button type="button" data-scroll="#lab-overview">↓ Lab Info</button>
+    <button type="button" data-open-specialists="1">Topics Drawer</button>
+  </footer>
+
+  <!-- Fullscreen Menu Overlay -->
+  <nav class="menu" id="menu" aria-hidden="true" aria-label="Lafora guidance navigation">
+    <button class="menu__close" type="button" data-cur="close" aria-label="Close menu">close</button>
+    <ul>
+      <li><a href="#top" data-cur="go">Overview</a></li>
+      <li><button type="button" data-cur="lab" data-scroll="#lab-overview">Testing Lab &amp; Offerings</button></li>
+      <li><button type="button" data-cur="tests" data-open-specialists="1">Symptoms &amp; Program Topics</button></li>
+      <li><button type="button" data-cur="calendar" data-chat-prompt="Start the eligibility questionnaire">5-Step
+          Guidance Questionnaire</button></li>
+      <li><a href="/" data-cur="chat">Full MediBot Guidance Chat — Audio + FAQ</a></li>
+    </ul>
+    <p class="menu__meta">
+      Chelsea's Hope Reference · Non-diagnostic Lafora education &amp; testing guidance · Urgent medical crisis: 911
+    </p>
+  </nav>
+
+  <!-- Guidance Topics Slide-Over Drawer -->
+  <aside class="drawer-backdrop" id="specialists-drawer" aria-hidden="true" role="dialog" aria-modal="true"
+    aria-labelledby="drawer-title">
+    <div class="drawer-panel">
+      <div class="drawer-head">
+        <div>
+          <h2 class="drawer-title" id="drawer-title">Lafora Symptoms &amp; Testing Guide</h2>
+          <p class="drawer-sub">
+            Select any educational topic below to ask MediBot—covering symptoms, US program availability, home saliva
+            kits, 6–8 week turnaround, and virtual counseling.
+          </p>
+        </div>
+        <button class="drawer-close" id="close-drawer-btn" type="button" aria-label="Close guidance topics drawer">
+          ✕ Close
+        </button>
+      </div>
+      <div class="drawer-body">
+        <div class="spec-filters" id="spec-filters" role="group" aria-label="Filter by topic category"></div>
+        <div class="spec-grid" id="spec-grid" aria-live="polite">Loading guidance topics...</div>
+      </div>
+    </div>
+  </aside>
+
+  <noscript>
+    <p class="nojs">
+      Lafora Disease Symptom &amp; Genetic-Testing Guidance — Open <a href="/">MediBot Guide</a> to explore symptoms and
+      the questionnaire.
+    </p>
+  </noscript>
+
+  <script defer src="/static/assets/vendor/gsap.min.js"></script>
+  <script defer src="/static/assets/vendor/ScrollTrigger.min.js"></script>
+  <script defer src="/static/assets/vendor/CustomEase.min.js"></script>
+  <script defer src="/static/assets/vendor/lenis.min.js"></script>
+  <script defer src="/static/assets/vendor/three.min.js"></script>
+  <script defer src="/static/scripts/copy.js"></script>
+  <script defer src="/static/scripts/helix-gl.js"></script>
+  <script defer src="/static/scripts/motion.js"></script>
+  <script defer src="/static/widget.js"></script>
+  <script defer src="/static/scripts/hospital-portal.js"></script>
+</body>
+
+</html>

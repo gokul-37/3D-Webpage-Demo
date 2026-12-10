@@ -1,0 +1,1 @@
+"""MediBot package root."""
