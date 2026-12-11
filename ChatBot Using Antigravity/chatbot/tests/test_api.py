@@ -163,6 +163,7 @@ def test_vercel_container_service_config_valid(monkeypatch) -> None:
     assert cfg["rewrites"] == [{"source": "/(.*)", "destination": {"service": "medibot"}}]
     dockerfile_text = (root_dir / "Dockerfile").read_text(encoding="utf-8")
     assert "/app/hospital_api/requirements.txt" in dockerfile_text
+    assert 'cp "$SRC/chatbot/app/main.py" /app/chatbot/app/' in dockerfile_text
     assert "train_intent" not in dockerfile_text
     assert "sentence-transformers" not in dockerfile_text
 

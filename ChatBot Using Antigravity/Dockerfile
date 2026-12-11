@@ -20,6 +20,7 @@ RUN set -e; \
     mkdir -p /app/chatbot/app/services /app/chatbot/data /app/chatbot/frontend /app/hospital_api; \
     cp "$SRC/chatbot/__init__.py" /app/chatbot/; \
     cp "$SRC/chatbot/app/__init__.py" /app/chatbot/app/; \
+    cp "$SRC/chatbot/app/main.py" /app/chatbot/app/; \
     cp "$SRC/chatbot/app/config.py" /app/chatbot/app/; \
     cp "$SRC/chatbot/app/services/__init__.py" /app/chatbot/app/services/; \
     cp "$SRC/chatbot/app/services/program_policy.py" /app/chatbot/app/services/; \
