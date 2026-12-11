@@ -500,7 +500,7 @@ html:not(.js-anim) .watch {
   font-variant-numeric: tabular-nums;
 }
 
-/* Specialists Directory Slide-Over Drawer (chatbot-only booking triggers) */
+/* Lafora guidance topics slide-over drawer */
 .drawer-backdrop {
   position: fixed;
   inset: 0;

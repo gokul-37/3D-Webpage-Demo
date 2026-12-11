@@ -16,9 +16,9 @@ from hospital_api.database import Base, SessionLocal, engine, get_db
 router = APIRouter()
 
 
-@router.get("/health", tags=["guidance-system"])
+@router.api_route("/health", methods=["GET", "HEAD"], tags=["guidance-system"])
 def program_health() -> dict[str, str]:
-    return {"status": "ok", "service": "lafora-guidance-api"}
+    return {"status": "ok", "service": "lafora-3d-guide"}
 
 
 @router.get("/program/topics", tags=["program"])

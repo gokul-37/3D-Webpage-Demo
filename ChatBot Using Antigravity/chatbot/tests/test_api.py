@@ -1,20 +1,16 @@
-"""Integration tests for Lafora Guidance FastAPI endpoints, SSE, privacy, and HTML preservation."""
+"""Integration tests for the Lafora 3D guidance site and its data endpoints."""
 
 from __future__ import annotations
 
 import json
 from pathlib import Path
 
-import fakeredis
 import pytest
 from fastapi.testclient import TestClient
-from sqlalchemy import create_engine, inspect, select
+from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 
 from chatbot.app.main import app
-from chatbot.app.models.db_models import ChatFeedback, ChatSessionIndex
-from chatbot.app.services.runtime import MediBotRuntime, set_runtime
-from chatbot.app.services.session_store import SessionStore
 from hospital_api import services as program_services
 from hospital_api.database import Base, get_db
 
@@ -46,51 +42,35 @@ def api_client(tmp_path):
 
     app.dependency_overrides[get_db] = override_get_db
 
-    test_runtime = MediBotRuntime(
-        session_store=SessionStore(
-            redis_client=fakeredis.FakeRedis(decode_responses=True)
-        ),
-    )
-    from chatbot.app import config
-
-    orig_delay = config.settings.stream_token_delay_seconds
-    config.settings.stream_token_delay_seconds = 0.0
-    set_runtime(test_runtime)
-
     with TestClient(app) as client:
         yield client, TestSessionLocal
 
-    config.settings.stream_token_delay_seconds = orig_delay
     app.dependency_overrides.clear()
-    set_runtime(None)
     test_engine.dispose()
 
 
-def test_head_and_h1_preserved_and_lab_content_removed(api_client) -> None:
+def test_3d_guidance_page_is_the_landing_page(api_client) -> None:
     client, _ = api_client
-    assert client.get("/health").json()["status"] == "ok"
+    health = client.get("/health").json()
+    assert health["status"] == "ok"
+    assert health["service"] == "lafora-3d-guide"
 
-    chat_html = client.get("/")
-    assert chat_html.status_code == 200
-    # Unchanged <head> metadata & stylesheet links + unchanged literal <h1>
-    assert "<title>MediBot — Intelligent Hospital Appointment Assistant</title>" in chat_html.text
-    assert 'name="theme-color" content="#060b14"' in chat_html.text
-    assert "/static/styles/tokens.css" in chat_html.text
-    assert "<span>Find the right lab test</span>" in chat_html.text
-    assert "<span>and sample slot inside</span>" in chat_html.text
-    assert "<span>one guided chat.</span>" in chat_html.text
-    # No laboratory booking UI workflows remain in user-facing copy/scripts
-    assert "Book Calendar" not in chat_html.text
-    assert "Demo Patient Sign In" not in chat_html.text
-    assert "Lafora Disease" in chat_html.text
+    overview_html = client.get("/")
+    assert overview_html.status_code == 200
+    assert "<title>MediCare · Lafora Guide — Guided Hospital Care &amp; Specialist Information</title>" in overview_html.text
+    assert 'name="theme-color" content="#060b14"' in overview_html.text
+    assert "/static/styles/tokens.css" in overview_html.text
+    assert "<span>Explore Lafora testing</span>" in overview_html.text
+    assert "immersive 3D guide." in overview_html.text
+    assert "guidance in chat" not in overview_html.text
+    assert "/static/widget.js" not in overview_html.text
+    assert 'data-chat-prompt' not in overview_html.text
 
     hosp_html = client.get("/hospital-site")
     assert hosp_html.status_code == 200
-    assert "<title>MediCare · MediBot — Guided Hospital Care &amp; Specialist Booking</title>" in hosp_html.text
-    assert "<span>Find the right lab test</span>" in hosp_html.text
-    assert "<span>for your health and</span>" in hosp_html.text
-    assert "<span>book in seconds.</span>" in hosp_html.text
-    assert "Start Guidance Check" in hosp_html.text
+    assert "<title>MediCare · Lafora Guide — Guided Hospital Care &amp; Specialist Information</title>" in hosp_html.text
+    assert "<span>Explore Lafora testing</span>" in hosp_html.text
+    assert "Explore Testing Information" in hosp_html.text
     assert "Browse lab panels" not in hosp_html.text
     # Below-scroll Lafora testing lab & program offerings band
     assert 'id="lab-overview"' in hosp_html.text
@@ -100,18 +80,17 @@ def test_head_and_h1_preserved_and_lab_content_removed(api_client) -> None:
     assert "Virtual or Phone Genetic Counseling" in hosp_html.text
     assert 'id="lab-topics-grid"' in hosp_html.text
 
-    app_js = client.get("/static/app.js")
-    assert app_js.status_code == 200
-    assert "/program/policy" in app_js.text
-    assert "/appointments" not in app_js.text
-    assert "/doctors" not in app_js.text
-    assert "/auth/login" not in app_js.text
-    assert "payment_method" not in app_js.text
+    assert client.get("/static/app.js").status_code == 404
+    assert client.get("/static/index.html").status_code == 404
+    assert client.get("/static/widget.js").status_code == 404
+    assert client.get("/static/styles/chat.css").status_code == 404
 
     portal_js = client.get("/static/scripts/hospital-portal.js")
     assert portal_js.status_code == 200
     assert "/program/topics" in portal_js.text
     assert '"/doctors"' not in portal_js.text
+    assert "openMediBotChat" not in portal_js.text
+    assert "data-chat-prompt" not in portal_js.text
 
 
 def test_program_endpoints_no_auth_wall_and_obsolete_routes_removed(api_client) -> None:
@@ -136,72 +115,13 @@ def test_program_endpoints_no_auth_wall_and_obsolete_routes_removed(api_client) 
     assert client.post("/appointments", json={}).status_code == 404
 
 
-def test_chat_sse_and_privacy_safe_persistence(api_client) -> None:
-    client, TestSessionLocal = api_client
-
-    # Anonymous access allowed immediately for questionnaire
-    chat_res = client.post(
-        "/chat",
-        json={"message": "Start the eligibility questionnaire"},
-    )
-    assert chat_res.status_code == 200
-    payload = chat_res.json()
-    assert payload["intent"] == "start_questionnaire"
-    assert payload["state"] == "QUESTIONNAIRE_ACTIVE"
-    sid = payload["session_id"]
-
-    # Stream endpoint works cleanly
-    with client.stream(
-        "GET",
-        "/chat/stream",
-        params={"session_id": sid, "message": "Parent / Caregiver"},
-    ) as stream_res:
-        assert stream_res.status_code == 200
-        body = "".join(stream_res.iter_text())
-        assert "event: metadata" in body
-        assert "event: token" in body
-        assert "event: done" in body
-
-    # Verify history endpoint exposes current anonymous answers, redacting raw user text
-    hist_res = client.get(f"/chat/history/{sid}")
-    assert hist_res.status_code == 200
-    hist = hist_res.json()
-    assert hist["answers"]["respondent_role"] == "Parent / Caregiver"
-    user_msgs = [m for m in hist["messages"] if m["role"] == "user"]
-    assert all(m["content"] == "[redacted - privacy default]" for m in user_msgs)
-
-    # Feedback endpoint redacts health text by default
-    fb_res = client.post(
-        "/chat/feedback",
-        json={
-            "session_id": sid,
-            "message_id": payload["message_id"],
-            "rating": "up",
-            "user_message": "my child Jane Doe DOB 01/02/2015 has severe jerks",
-            "bot_reply": payload["reply"],
-            "intent": payload["intent"],
-            "confidence": payload["confidence"],
-            "comment": "call 859-913-0575 or Jane Doe",
-        },
-    )
-    assert fb_res.status_code == 200
-
-    with TestSessionLocal() as db:
-        fb_rows = db.scalars(select(ChatFeedback)).all()
-        assert len(fb_rows) == 1
-        assert fb_rows[0].user_message_masked == "[redacted - privacy default]"
-        assert fb_rows[0].comment == "[redacted - privacy default]"
-        assert "Jane Doe" not in fb_rows[0].bot_reply_preview
-
-        sess_rows = db.scalars(select(ChatSessionIndex)).all()
-        assert len(sess_rows) == 1
-        # Only generic intent label saved as session title, no raw utterance
-        assert sess_rows[0].title == "Start guidance questionnaire"
-
-    # Delete session erases ephemeral data immediately
-    del_res = client.delete(f"/chat/sessions/{sid}")
-    assert del_res.status_code == 200
-    assert client.get(f"/chat/history/{sid}").status_code == 404
+def test_chat_endpoints_are_not_mounted(api_client) -> None:
+    client, _ = api_client
+    assert client.post("/chat", json={"message": "Hello"}).status_code == 404
+    assert client.get("/chat/stream", params={"message": "Hello"}).status_code == 404
+    assert client.get("/chat/history/test-session").status_code == 404
+    assert client.get("/chat/sessions").status_code == 404
+    assert client.post("/chat/feedback", json={}).status_code == 404
 
 
 def test_css_files_unmodified_and_no_legacy_db_tables() -> None:
@@ -209,7 +129,7 @@ def test_css_files_unmodified_and_no_legacy_db_tables() -> None:
     assert (FRONTEND_DIR / "styles" / "tokens.css").exists()
     assert (FRONTEND_DIR / "styles" / "base.css").exists()
     assert (FRONTEND_DIR / "styles" / "hero-stage.css").exists()
-    assert (FRONTEND_DIR / "styles" / "chat.css").exists()
+    assert not (FRONTEND_DIR / "styles" / "chat.css").exists()
 
     # Check runtime table schema contains no legacy lab booking tables
     assert set(["title", "category", "summary", "details", "prompt"]).issubset(
@@ -241,6 +161,10 @@ def test_vercel_container_service_config_valid(monkeypatch) -> None:
     assert svc["root"] == "."
     assert svc["entrypoint"] == "Dockerfile.vercel"
     assert cfg["rewrites"] == [{"source": "/(.*)", "destination": {"service": "medibot"}}]
+    dockerfile_text = (root_dir / "Dockerfile").read_text(encoding="utf-8")
+    assert "/app/hospital_api/requirements.txt" in dockerfile_text
+    assert "train_intent" not in dockerfile_text
+    assert "sentence-transformers" not in dockerfile_text
 
     from hospital_api.database import _default_database_url, normalize_database_url
 
@@ -254,21 +178,8 @@ def test_vercel_container_service_config_valid(monkeypatch) -> None:
     monkeypatch.setenv("VERCEL_ENV", "production")
     assert _default_database_url() == "sqlite:////tmp/hospital_medibot.db"
 
-    # SessionStore falls back instantly to fakeredis under Vercel when REDIS_URL is unset
-    monkeypatch.delenv("REDIS_URL", raising=False)
-    vercel_store = SessionStore()
-    assert vercel_store.backend_name == "fakeredis"
 
-
-def test_health_head_and_sse_proxy_headers(api_client) -> None:
+def test_health_head_is_available(api_client) -> None:
     client, _ = api_client
     assert client.head("/health").status_code == 200
-    with client.stream(
-        "GET",
-        "/chat/stream",
-        params={"message": "What is Lafora disease?"},
-    ) as stream_res:
-        assert stream_res.status_code == 200
-        assert stream_res.headers.get("x-accel-buffering") == "no"
-        assert "no-transform" in (stream_res.headers.get("cache-control") or "")
 

@@ -2,14 +2,13 @@
    CENTRALIZED BRAND COPY — Lafora Disease Symptom & Program Guide
    Chelsea's Hope / Probably Genetic Informational Reference
    ══════════════════════════════════════════════════════════════ */
-window.MEDIBOT_COPY = {
+window.LAFORA_GUIDE_COPY = {
   brandName: "Chelsea's Hope · Lafora Guide",
-  assistantName: "MediBot",
   shortMark: "L",
   metaDescription:
     "Patient-facing Lafora disease symptom education and configurable US genetic-testing guidance inspired by Chelsea's Hope.",
   voiceIntro:
-    "Welcome. I am MediBot, your informational guide for Lafora disease symptoms and the Chelsea's Hope and Probably Genetic testing program reference. You can ask about pediatric epilepsy or myoclonic symptoms, learn how the at-home saliva kit and 6 to 8 week result timeline work, or step through a brief optional questionnaire.",
+    "Welcome to Lafora disease symptom and testing information for the Chelsea's Hope and Probably Genetic program reference.",
   emergencyNotice:
     "Urgent seizures, breathing difficulty, or unresponsiveness? Call 911 or local emergency services immediately.",
   disclaimer:
@@ -17,12 +16,12 @@ window.MEDIBOT_COPY = {
   beats: [
     {
       index: "01",
-      headline: ["Find the right lab test", "for your health and", "book in seconds."],
+      headline: ["Explore Lafora testing", "and program information", "in an immersive 3D guide."],
       sub: [
-        "Explore Lafora disease symptoms and check US",
-        "no-cost genetic testing guidance in chat.",
+        "Learn about symptoms, genetic testing,",
+        "and the program's guidance pathway.",
       ],
-      cta: "Start Guidance Check",
+      cta: "Explore Testing Information",
     },
     {
       index: "02",

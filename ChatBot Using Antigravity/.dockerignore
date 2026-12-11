@@ -1,0 +1,15 @@
+.venv/
+**/.venv/
+__pycache__/
+**/__pycache__/
+*.pyc
+**/*.pyc
+.pytest_cache/
+**/.pytest_cache/
+*.db
+**/*.db
+.env
+**/.env
+chatbot/tests/
+**/chatbot/tests/
+.git/

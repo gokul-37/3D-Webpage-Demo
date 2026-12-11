@@ -2,7 +2,7 @@
    HAPLO 3D DOUBLE HELIX ENGINE (Three.js r14x/r15x UMD compatible)
    Supports:
    - mode: "stage" (pinned 4-beat Catmull-Rom scroll flight on /hospital-site)
-   - mode: "ambient" (gentle idle rotation behind frosted chat shell on /)
+   - mode: "ambient" (gentle idle rotation behind the 3D content on /)
    Respects prefers-reduced-motion, DPR cap, small-screen downscaling,
    and pauses rendering when tab is hidden or stage is offscreen.
    ══════════════════════════════════════════════════════════════ */

@@ -1,4 +1,4 @@
-"""Configuration settings for the MediBot Lafora Symptom & Testing Guidance Service."""
+"""Configuration settings for the Lafora 3D guidance service."""
 
 import os
 from pathlib import Path
@@ -18,9 +18,9 @@ FRONTEND_DIR = CHATBOT_ROOT / "frontend"
 
 
 class Settings(BaseModel):
-    """Runtime settings for NLP, configurable program policy, and API services."""
+    """Runtime settings for the guide and its program-information API."""
 
-    app_name: str = "MediBot — Lafora Symptom & Testing Guidance"
+    app_name: str = "Lafora Guide — 3D Testing Information"
     version: str = "2.0.0"
     spacy_model: str = "en_core_web_sm"
     embedding_model_name: str = "sentence-transformers/all-MiniLM-L6-v2"

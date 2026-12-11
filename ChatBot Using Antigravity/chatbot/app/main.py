@@ -1,4 +1,4 @@
-"""FastAPI Entrypoint for MediBot Hospital Assistant + Integrated Web UI."""
+"""FastAPI entrypoint for the Lafora 3D guidance experience."""
 
 from __future__ import annotations
 
@@ -10,15 +10,12 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
 from chatbot.app.config import FRONTEND_DIR, settings
-from chatbot.app.routers.chat import router as chat_router
-from chatbot.app.services.runtime import get_runtime, init_databases
-from hospital_api.main import router as hospital_router
+from hospital_api.main import init_guidance_db, router as guidance_router
 
 
 @asynccontextmanager
 async def lifespan(_: FastAPI):
-    init_databases()
-    get_runtime()
+    init_guidance_db()
     yield
 
 
@@ -27,8 +24,8 @@ def create_app() -> FastAPI:
         title=settings.app_name,
         version=settings.version,
         description=(
-            "Patient-facing Lafora disease symptom information and genetic-testing "
-            "eligibility guidance assistant powered by classical NLP and hybrid retrieval."
+            "An interactive 3D educational guide to Lafora disease and genetic-testing "
+            "program information."
         ),
         lifespan=lifespan,
     )
@@ -41,16 +38,7 @@ def create_app() -> FastAPI:
         allow_headers=["*"],
     )
 
-    application.include_router(chat_router)
-    application.include_router(hospital_router)
-
-    @application.api_route("/health", methods=["GET", "HEAD"], tags=["system"])
-    def health_check() -> dict[str, str]:
-        return {
-            "status": "ok",
-            "service": "medibot-chatbot",
-            "version": settings.version,
-        }
+    application.include_router(guidance_router)
 
     if FRONTEND_DIR.exists():
         application.mount(
@@ -60,11 +48,11 @@ def create_app() -> FastAPI:
         )
 
         @application.get("/", include_in_schema=False)
-        def serve_chat_ui() -> FileResponse:
-            return FileResponse(FRONTEND_DIR / "index.html")
+        def serve_hospital_site() -> FileResponse:
+            return FileResponse(FRONTEND_DIR / "hospital.html")
 
         @application.get("/hospital-site", include_in_schema=False)
-        def serve_hospital_site() -> FileResponse:
+        def serve_hospital_site_alias() -> FileResponse:
             return FileResponse(FRONTEND_DIR / "hospital.html")
 
     return application

@@ -5,18 +5,18 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#060b14" />
-  <title>MediCare · MediBot — Guided Hospital Care &amp; Specialist Booking</title>
+  <title>MediCare · Lafora Guide — Guided Hospital Care &amp; Specialist Information</title>
   <meta name="description"
-    content="MediCare Cloud General Hospital — pinned 3D helix triage showcase powered by MediBot classical NLP, interactive calendar slots and spoken English guidance." />
+    content="MediCare Cloud General Hospital — pinned 3D helix triage showcase with spoken English guidance." />
   <link rel="canonical" href="/hospital-site" />
-  <meta property="og:title" content="MediCare · MediBot — Guided Hospital Care" />
+  <meta property="og:title" content="MediCare · Lafora Guide — Guided Hospital Care" />
   <meta property="og:description"
-    content="Book verified specialists, check calendar availability and get clinical FAQs exclusively through MediBot." />
+    content="Explore Lafora disease information and genetic-testing program guidance." />
   <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="MediCare · MediBot — Guided Hospital Care" />
+  <meta name="twitter:title" content="MediCare · Lafora Guide — Guided Hospital Care" />
   <meta name="twitter:description"
-    content="Book verified specialists and live calendar slots strictly through MediBot." />
+    content="Explore Lafora disease information and genetic-testing program guidance." />
   <link rel="icon"
     href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='3' fill='%23ffffff'/%3E%3Cpath d='M7 24V8h4.2l4.8 8.2L20.8 8H25v16h-3.6V14.4l-4.2 7h-2.4l-4.2-7V24z' fill='%23091423'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -92,9 +92,9 @@
     </a>
 
     <div class="hud__actions">
-      <a class="hud__link" href="/" data-cur="chat">
-        <span class="hud__link-full">Full Lafora Guide →</span>
-        <span class="hud__link-short">Guide →</span>
+      <a class="hud__link" href="#lab-overview" data-cur="lab">
+        <span class="hud__link-full">Testing Information →</span>
+        <span class="hud__link-short">Info →</span>
       </a>
       <button class="hud__menu" type="button" data-cur="menu" aria-haspopup="true" aria-expanded="false"
         aria-controls="menu">
@@ -112,22 +112,22 @@
   <main class="copy" id="top">
     <section class="panel panel--hero" data-panel="1" aria-label="Introduction">
       <h1 class="h h--1">
-        <span class="ln"><span>Find the right lab test</span></span>
-        <span class="ln"><span>for your health and</span></span>
-        <span class="ln"><span>book in seconds.</span></span>
+        <span class="ln"><span>Explore Lafora testing</span></span>
+        <span class="ln"><span>and program information</span></span>
+        <span class="ln"><span>in an immersive 3D guide.</span></span>
       </h1>
       <p class="sub">
-        <span class="ln"><span>Explore Lafora disease symptoms and check US</span></span>
-        <span class="ln"><span>no-cost genetic testing guidance in chat.</span></span>
+        <span class="ln"><span>Learn about symptoms, genetic testing,</span></span>
+        <span class="ln"><span>and the program's guidance pathway.</span></span>
       </p>
-      <button class="lnk ln" type="button" data-cur="book" data-chat-prompt="Start the eligibility questionnaire">
-        <span><i class="chev" aria-hidden="true"></i>Start Guidance Check</span>
+      <button class="lnk ln" type="button" data-cur="book" data-scroll="#lab-overview">
+        <span><i class="chev" aria-hidden="true"></i>Explore Testing Information</span>
       </button>
     </section>
 
     <div class="watch panel" data-panel="1w">
       <button class="watch__btn" type="button" data-cur="audio"
-        aria-label="Hear English voice introduction and open MediBot">
+        aria-label="Hear English voice introduction">
         <span class="watch__disc">
           <svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true">
             <path d="M8 5v14l11-7z" fill="#091423" />
@@ -161,7 +161,7 @@
         <span class="ln"><span>Eligible US families receive a home kit with return</span></span>
         <span class="ln"><span>pickup, ~6–8 week results, and virtual counseling.</span></span>
       </p>
-      <button class="lnk ln" type="button" data-cur="calendar" data-chat-prompt="Start the eligibility questionnaire">
+      <button class="lnk ln" type="button" data-cur="calendar" data-scroll="#lab-overview">
         <span><i class="chev" aria-hidden="true"></i>Start 5-step checker</span>
       </button>
     </section>
@@ -187,11 +187,11 @@
           <button
             class="lab-btn lab-btn--primary"
             type="button"
-            data-chat-prompt="Start the eligibility questionnaire"
+            data-scroll="#lab-overview"
           >
             Start 5-Step Questionnaire
           </button>
-          <a class="lab-btn lab-btn--ghost" href="/">Full MediBot Chat</a>
+          <a class="lab-btn lab-btn--ghost" href="https://chelseashope.org/lafora-disease-symptom-checker/" target="_blank" rel="noopener">Official Program Portal</a>
           <button class="lab-btn lab-btn--ghost" type="button" data-scroll="#top">↑ Back to 3D Helix</button>
         </div>
       </div>
@@ -288,9 +288,7 @@
       <li><a href="#top" data-cur="go">Overview</a></li>
       <li><button type="button" data-cur="lab" data-scroll="#lab-overview">Testing Lab &amp; Offerings</button></li>
       <li><button type="button" data-cur="tests" data-open-specialists="1">Symptoms &amp; Program Topics</button></li>
-      <li><button type="button" data-cur="calendar" data-chat-prompt="Start the eligibility questionnaire">5-Step
-          Guidance Questionnaire</button></li>
-      <li><a href="/" data-cur="chat">Full MediBot Guidance Chat — Audio + FAQ</a></li>
+      <li><button type="button" data-cur="calendar" data-scroll="#lab-overview">Testing &amp; Eligibility Information</button></li>
     </ul>
     <p class="menu__meta">
       Chelsea's Hope Reference · Non-diagnostic Lafora education &amp; testing guidance · Urgent medical crisis: 911
@@ -305,7 +303,7 @@
         <div>
           <h2 class="drawer-title" id="drawer-title">Lafora Symptoms &amp; Testing Guide</h2>
           <p class="drawer-sub">
-            Select any educational topic below to ask MediBot—covering symptoms, US program availability, home saliva
+            Select any educational topic below to learn about symptoms, US program availability, home saliva
             kits, 6–8 week turnaround, and virtual counseling.
           </p>
         </div>
@@ -322,8 +320,7 @@
 
   <noscript>
     <p class="nojs">
-      Lafora Disease Symptom &amp; Genetic-Testing Guidance — Open <a href="/">MediBot Guide</a> to explore symptoms and
-      the questionnaire.
+      Lafora Disease Symptom &amp; Genetic-Testing Guidance — Browse <a href="#lab-overview">testing and program information</a>.
     </p>
   </noscript>
 
@@ -335,7 +332,6 @@
   <script defer src="/static/scripts/copy.js"></script>
   <script defer src="/static/scripts/helix-gl.js"></script>
   <script defer src="/static/scripts/motion.js"></script>
-  <script defer src="/static/widget.js"></script>
   <script defer src="/static/scripts/hospital-portal.js"></script>
 </body>
 

@@ -103,12 +103,10 @@
         var cta = document.createElement("button");
         cta.type = "button";
         cta.className = "doc-tile__cta";
-        cta.textContent = "Ask MediBot";
+        cta.textContent = "View Details";
         cta.addEventListener("click", function () {
           if (closeDrawerOnAsk && drawerCtrl) drawerCtrl.close();
-          if (window.openMediBotChat) {
-            window.openMediBotChat(topic.prompt || "Tell me about " + topic.title);
-          }
+          window.scrollTo({ top: 0, behavior: "smooth" });
         });
         tile.appendChild(cta);
         targetEl.appendChild(tile);
@@ -162,19 +160,6 @@
       });
     });
 
-    // Guidance CTA triggers (Hero, Lab Band, Menu items)
-    document.querySelectorAll("[data-chat-prompt]").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        var prompt = btn.getAttribute("data-chat-prompt");
-        if (window.HaploMotionStage && window.HaploMotionStage.menuCtrl) {
-          window.HaploMotionStage.menuCtrl.close();
-        }
-        if (window.openMediBotChat) {
-          window.openMediBotChat(prompt || null);
-        }
-      });
-    });
-
     // Spoken English audio walkthrough button (.watch__btn)
     var watchBtn = document.querySelector(".watch__btn");
     var watchLabel = document.querySelector(".watch__label");
@@ -182,8 +167,8 @@
     if (watchBtn) {
       watchBtn.addEventListener("click", function () {
         var intro =
-          (window.MEDIBOT_COPY && window.MEDIBOT_COPY.voiceIntro) ||
-          "Welcome. Open MediBot to explore Lafora disease symptoms and testing guidance.";
+          (window.LAFORA_GUIDE_COPY && window.LAFORA_GUIDE_COPY.voiceIntro) ||
+          "Welcome to Lafora disease symptom and testing information.";
 
         if ("speechSynthesis" in window && typeof SpeechSynthesisUtterance !== "undefined") {
           if (speaking) {
@@ -202,9 +187,6 @@
             if (watchLabel) watchLabel.textContent = "Hear Lafora Guide";
           };
           window.speechSynthesis.speak(utter);
-        }
-        if (window.openMediBotChat) {
-          window.openMediBotChat(null);
         }
       });
     }
